@@ -292,7 +292,15 @@ var SLUGS = {"沈惊鸿":"rekr54gdb3fr","江砚白":"2qri3xiell1i","陆沉舟":"
   "萧无醉":"paofck44nhwq","时照":"7c7ow4xbu5j1","顾长风":"qwnhaqwxl8b9","燕七":"z5zht871uccs","谢长明":"ng0b07sxpbcr"};
 var STAGE_CODES = {"验令":1,"投票":2,"子时":3,"开箱":4,"拼令":5};
 /* 公开链接（扫码入口）；二维码在此链接后加 #r=各人入席码，hash 不会被中转吞掉 */
-var PUBLIC_BASE = "https://muse.ai/s/jiang-hu-ke-zhan-dao-ju-xcm70yxbxe7mjy/H2kmo5nwk9mgwCt9rUyNkxG3NmzfF5xUWhMPp4JgIyY";
+var PUBLIC_BASE = "https://aodanping.github.io/jianghu-kezhan-props/";
+/* 投票后端（免注册三路冗余，详见同步段注释）：无需任何账号/Key；
+   全失败自动回退截图发长明。room 为不可猜的房间号。 */
+var VOTE_BACKEND = {room:"jianghu-20270102-30aaf3309c4c",
+  restfulApi:"https://api.restful-api.dev/objects",
+  restfulIds:{"沈惊鸿":"ff808181a2289a8e01a2c00702cb6ea6","江砚白":"ff808181a2289a8e01a2c00705426ea7","陆沉舟":"ff808181a2289a8e01a2c007082f6ea8","白鹤鸣":"ff808181a2289a8e01a2c0070b086ea9","萧无醉":"ff808181a2289a8e01a2c0070e316eaa","时照":"ff808181a2289a8e01a2c007113c6eab","顾长风":"ff808181a2289a8e01a2c007141d6eac","燕七":"ff808181a2289a8e01a2c00716de6ead"},
+  abacus:"https://abacus.jasoncameron.dev",
+  mqttUrl:"wss://test.mosquitto.org:8081/mqtt",
+  mqttTopic:"jianghu/jianghu-20270102-30aaf3309c4c/vote/"};
 
 var LETTER_ZISHI = [
   "长明：","见字如面。",
@@ -692,7 +700,7 @@ function voteCard(selfName){
     '<div class="vote-paper"><h4>投 票 纸</h4><div class="v-sub">今晚这桌，总要有个交代</div>'
     +'<div class="vote-grid">'+btns+'</div>'
     +'<div class="vote-done" id="voteDone"><div class="vd-t">已叠好</div>'
-    +'<div class="vd-s">压在桌心，等长明翻开</div>'
+    +'<div class="vd-s" id="voteSync">压在桌心，等长明翻开</div>'
     +'<button type="button" data-act="revote">重写一张</button></div></div>',
     '点一个名字，盖章落票');
 }
@@ -1034,6 +1042,199 @@ function downloadQrSheet(){
     "江湖客栈-八人二维码单.html");
 }
 
+
+/* ============ 投票后端同步（免注册三路冗余） ============
+   一路 restful-api.dev：每人一个预创建对象，落票 PUT 覆盖自己那份（重投覆盖），
+        DM 一次请求拉八份。匿名限额 50 次/日/IP，故 DM 30 秒一刷、最多自动 40 次。
+   二路 Abacus 计数器：首次落票 hit 目标计数，DM 读票数交叉核对（重投不重复计数）。
+   三路 Mosquitto 公共 MQTT：retained 消息存每人一票，DM 订阅实时合并。
+   任一路成功即算递到；全失败回退截图发长明。 */
+function voteFetch(url,opt){
+  opt=opt||{}; var ctl=("AbortController" in window)?new AbortController():null;
+  if(ctl){opt.signal=ctl.signal; setTimeout(function(){ctl.abort();},7000);}
+  return fetch(url,opt).then(function(r){if(!r.ok)throw new Error(r.status);return r.json();});
+}
+function settle(p){return p.then(function(v){return {ok:true,v:v};},function(e){return {ok:false,e:e};});}
+
+/* ---- 极简 MQTT 3.1.1 over WebSocket（只用 ASCII 主题/载荷） ---- */
+function mqttBytes(s){var b=[];for(var i=0;i<s.length;i++)b.push(s.charCodeAt(i)&0xff);return b;}
+function mqttEncLen(n){var b=[];do{var d=n%128;n=Math.floor(n/128);if(n>0)d|=0x80;b.push(d);}while(n>0);return b;}
+function mqttEncStr(s){var b=mqttBytes(s);return [b.length>>8,b.length&0xff].concat(b);}
+function mqttPacket(type,flags,payload){
+  return new Uint8Array([(type<<4)|flags].concat(mqttEncLen(payload.length)).concat(payload));
+}
+function mqttClient(onMsg){
+  return new Promise(function(resolve,reject){
+    var ws,buf=new Uint8Array(0),pubWaiters={},pidSeq=10,pingTimer=null,done=false;
+    var to=setTimeout(function(){fail(new Error("mqtt timeout"));},8000);
+    function fail(e){if(done)return;done=true;clearTimeout(to);if(pingTimer)clearInterval(pingTimer);
+      try{if(ws)ws.close();}catch(_){} reject(e);}
+    try{ws=new WebSocket(VOTE_BACKEND.mqttUrl,"mqtt");}catch(e){fail(e);return;}
+    ws.binaryType="arraybuffer";
+    ws.onopen=function(){
+      var cid="jh-"+Math.random().toString(36).slice(2,10);
+      var vh=mqttEncStr("MQTT").concat([4,0x02,0,60]);
+      ws.send(mqttPacket(1,0,vh.concat(mqttEncStr(cid))));
+    };
+    ws.onerror=function(){fail(new Error("mqtt ws error"));};
+    ws.onclose=function(){if(pingTimer)clearInterval(pingTimer);};
+    ws.onmessage=function(ev){
+      var chunk=new Uint8Array(ev.data);
+      var merged=new Uint8Array(buf.length+chunk.length);
+      merged.set(buf);merged.set(chunk,buf.length);buf=merged;
+      while(buf.length>=2){
+        var mult=1,len=0,i=1,digit;
+        do{if(i>=buf.length)return;digit=buf[i++];len+=(digit&0x7f)*mult;mult*=128;}while(digit&0x80);
+        if(buf.length<i+len)return;
+        var type=buf[0]>>4,flags=buf[0]&0x0f,body=buf.slice(i,i+len);
+        buf=buf.slice(i+len);
+        if(type===2){ /* CONNACK */
+          if(body[1]!==0){fail(new Error("mqtt connack "+body[1]));return;}
+          clearTimeout(to);
+          pingTimer=setInterval(function(){try{ws.send(mqttPacket(12,0,[]));}catch(_){}} ,30000);
+          resolve(api);
+        }else if(type===4){ /* PUBACK */
+          var pid=(body[0]<<8)|body[1];
+          if(pubWaiters[pid]){pubWaiters[pid]();delete pubWaiters[pid];}
+        }else if(type===3){ /* PUBLISH */
+          var tl=(body[0]<<8)|body[1],topic="",off=2+tl;
+          for(var k=2;k<2+tl;k++)topic+=String.fromCharCode(body[k]);
+          var qos=(flags>>1)&3;
+          if(qos===1){var ppid=(body[off]<<8)|body[off+1];off+=2;
+            try{ws.send(mqttPacket(4,0,[ppid>>8,ppid&0xff]));}catch(_){}}
+          var msg="";for(var m=off;m<body.length;m++)msg+=String.fromCharCode(body[m]);
+          if(onMsg)onMsg(topic,msg,flags&1);
+        }
+      }
+    };
+    var api={
+      publish:function(topic,payload){
+        return new Promise(function(res,rej){
+          var pid=++pidSeq;
+          var t=setTimeout(function(){delete pubWaiters[pid];rej(new Error("mqtt pub timeout"));},6000);
+          pubWaiters[pid]=function(){clearTimeout(t);res(true);};
+          var parts=mqttEncStr(topic).concat([pid>>8,pid&0xff]).concat(mqttBytes(payload));
+          try{ws.send(mqttPacket(3,0x03,parts));}catch(e){clearTimeout(t);rej(e);} /* QoS1+retain */
+        });
+      },
+      subscribe:function(topic){
+        var pid=++pidSeq;
+        var parts=[pid>>8,pid&0xff].concat(mqttEncStr(topic)).concat([1]);
+        ws.send(mqttPacket(8,2,parts));
+      },
+      close:function(){if(pingTimer)clearInterval(pingTimer);
+        try{ws.send(mqttPacket(14,0,[]));ws.close();}catch(_){}}
+    };
+  });
+}
+
+function submitVote(voter,target){
+  var el=document.getElementById("voteSync");
+  function fallback(){if(el)el.innerHTML="同步未成——请截图此页发长明<br>我投了：<b>"+target+"</b>";}
+  if(el)el.textContent="正在递到长明手里…";
+  var ts=Date.now(),vi=ORDER.indexOf(voter),ti=ORDER.indexOf(target);
+  var prior=null;
+  try{prior=JSON.parse(localStorage.getItem("jh-vote")||"null");}catch(_){}
+  try{localStorage.setItem("jh-vote",JSON.stringify({voter:voter,target:target,ts:ts}));}catch(_){}
+  var attempts=[];
+  /* 一路：restful-api.dev 本人对象 PUT 覆盖 */
+  attempts.push(settle(voteFetch(VOTE_BACKEND.restfulApi+"/"+VOTE_BACKEND.restfulIds[voter],{
+    method:"PUT",headers:{"Content-Type":"application/json"},
+    body:JSON.stringify({name:"jianghu-vote-"+VOTE_BACKEND.room,
+      data:{voter:voter,target:target,ts:ts}})
+  })).then(function(r){return {via:"restful",ok:r.ok};}));
+  /* 三路：MQTT retained */
+  attempts.push(settle(mqttClient(null).then(function(c){
+    return c.publish(VOTE_BACKEND.mqttTopic+vi,
+      JSON.stringify({v:vi,t:ti,ts:ts})).then(function(){c.close();return true;});
+  })).then(function(r){return {via:"mqtt",ok:r.ok};}));
+  /* 二路：Abacus 计数（仅首次落票，避免重投重复计数） */
+  if(!prior||prior.voter!==voter){
+    attempts.push(settle(voteFetch(VOTE_BACKEND.abacus+"/hit/"+VOTE_BACKEND.room+"/vote-t"+ti))
+      .then(function(r){return {via:"abacus",ok:r.ok};}));
+  }
+  Promise.all(attempts).then(function(rs){
+    var whoOk=rs.some(function(r){return r.ok&&(r.via==="restful"||r.via==="mqtt");});
+    var tallyOk=rs.some(function(r){return r.ok&&r.via==="abacus";});
+    if(whoOk){if(el)el.textContent="已递到长明手里";}
+    else if(tallyOk){if(el)el.innerHTML="已递到长明手里<br>若长明问起，截图给他看";}
+    else fallback();
+  }).catch(fallback);
+}
+
+/* ---- DM 实时票数：三路合并 ---- */
+var dmVoteState={who:{},ts:{},abacus:null,restfulOk:null,mqttOk:null,polls:0};
+var dmVoteTimers=[];
+function dmMergeVote(voter,target,ts){
+  if(ORDER.indexOf(voter)<0||ORDER.indexOf(target)<0||voter===target)return;
+  if(!dmVoteState.ts[voter]||ts>=dmVoteState.ts[voter]){
+    dmVoteState.who[voter]=target;dmVoteState.ts[voter]=ts;renderDmVotesBox();
+  }
+}
+function renderDmVotesBox(){
+  var box=document.getElementById("dmVotes");if(!box)return;
+  var counts={},who=dmVoteState.who;
+  Object.keys(who).forEach(function(v){counts[who[v]]=(counts[who[v]]||0)+1;});
+  var html=ORDER.map(function(n){return "<div><b>"+n+"</b>"+(counts[n]||0)+" 票</div>";}).join("");
+  html+='<p style="margin-top:10px;color:var(--faint);font-size:13px">已投 '
+    +Object.keys(who).length+" / 8"
+    +(Object.keys(who).length?"："+ORDER.filter(function(n){return who[n];})
+      .map(function(n){return n+"→"+who[n];}).join("、"):"")+"</p>";
+  if(dmVoteState.abacus){
+    var ab=dmVoteState.abacus,abTotal=ab.reduce(function(a,b){return a+b;},0);
+    html+='<p style="color:var(--faint);font-size:13px">计数器核对：共 '+abTotal+" 票"
+      +(abTotal>Object.keys(who).length?"（有人同步未全，问他截图发微信）":"")+"</p>";
+  }
+  var src=[];
+  src.push("票箱"+(dmVoteState.restfulOk===null?"…":dmVoteState.restfulOk?"通":"断"));
+  src.push("实时"+(dmVoteState.mqttOk===null?"…":dmVoteState.mqttOk?"通":"断"));
+  html+='<p style="color:var(--faint);font-size:12.5px">'+src.join(" · ")
+    +' <button type="button" class="btn" style="padding:2px 12px;font-size:12.5px" '
+    +'onclick="refreshDmVotes()">刷新票数</button></p>';
+  box.innerHTML=html;
+}
+function fetchRestfulVotes(){
+  var qs=ORDER.map(function(n){return "id="+VOTE_BACKEND.restfulIds[n];}).join("&");
+  return voteFetch(VOTE_BACKEND.restfulApi+"?"+qs).then(function(arr){
+    dmVoteState.restfulOk=true;
+    (arr||[]).forEach(function(o){
+      var d=o&&o.data;
+      if(d&&d.voter&&d.target)dmMergeVote(d.voter,d.target,d.ts||0);
+    });
+    renderDmVotesBox();
+  }).catch(function(){dmVoteState.restfulOk=false;renderDmVotesBox();});
+}
+function fetchAbacusVotes(){
+  var jobs=ORDER.map(function(n,i){
+    return settle(voteFetch(VOTE_BACKEND.abacus+"/get/"+VOTE_BACKEND.room+"/vote-t"+i))
+      .then(function(r){return r.ok?(r.v.value||0):0;});
+  });
+  return Promise.all(jobs).then(function(vals){
+    dmVoteState.abacus=vals;renderDmVotesBox();
+  });
+}
+function refreshDmVotes(){fetchRestfulVotes();fetchAbacusVotes();}
+function startDmVotes(){
+  dmVoteTimers.forEach(clearInterval);dmVoteTimers=[];
+  dmVoteState.polls=0;
+  renderDmVotesBox();refreshDmVotes();
+  mqttClient(function(topic,msg){
+    try{
+      var d=JSON.parse(msg);
+      dmMergeVote(ORDER[d.v],ORDER[d.t],d.ts||0);
+    }catch(_){}
+  }).then(function(c){
+    dmVoteState.mqttOk=true;renderDmVotesBox();
+    c.subscribe(VOTE_BACKEND.mqttTopic+"+");
+  }).catch(function(){dmVoteState.mqttOk=false;renderDmVotesBox();});
+  /* restful 匿名限额 50 次/日/IP：30 秒一刷、自动最多 40 次，之后手动刷新 */
+  dmVoteTimers.push(setInterval(function(){
+    if(++dmVoteState.polls>40)return;
+    fetchRestfulVotes();
+  },30000));
+  dmVoteTimers.push(setInterval(fetchAbacusVotes,15000));
+}
+
 function enterPerson(name,isDM){
   state={name:name,isDM:isDM,stage:0};
   var head, body="";
@@ -1054,6 +1255,9 @@ function enterPerson(name,isDM){
       +'<div><b>拼令</b>八瓣拼令<br><span style="color:var(--faint);font-size:12.5px">第四幕还原完成、众人取请帖时发</span></div>'
       +'<div><b>入席</b>各人扫码直达本人页<br><span style="color:var(--faint);font-size:12.5px">首页只展示请帖，输不了名字串门；你连点请帖五下进掌柜页</span></div>'
       +'</div></section>';
+    body+='<section class="card rise"><p class="tag">投票</p><h3>实时票数</h3>'
+      +'<p class="intro">他们盖章落票后自动同步到这里（免注册三路冗余，实时+30 秒刷新）。同步失败的人会看到截图提示，截图发你微信即可。</p>'
+      +'<div class="dm-codes" id="dmVotes">正在数票…</div></section>';
     body+='<section class="card rise"><p class="tag">分发</p><h3>八人专属二维码</h3>'
       +'<p class="intro">已按公开链接生成好：一人一码，扫码直达本人道具页，不用输名字。保存图片：长按二维码图片，选「保存到相册」；微信里点「保存二维码」会放大，再长按保存。打印出来分别贴到各人本子的角色介绍页。链接若变了，把新链接粘贴进来重新生成。</p>'
       +'<form id="qrForm" style="margin-top:14px"><div class="code-row">'
@@ -1089,7 +1293,7 @@ function enterPerson(name,isDM){
     renderHome();
   });
   if(isDM){
-    unlockTo(5,false);
+    unlockTo(5,false); startDmVotes();
     var qrForm=document.getElementById("qrForm");
     function generateQRs(scroll){
       var base=document.getElementById("qrBase").value.trim();
@@ -1187,6 +1391,7 @@ document.addEventListener("click",function(e){
     stamp.classList.add("on"); knockSound();
     setTimeout(function(){
       var done=document.getElementById("voteDone"); if(done)done.classList.add("on");
+      if(state.name&&state.name!=="谢长明")submitVote(state.name,voteBtn.dataset.vote);
     },650);
     return;
   }
