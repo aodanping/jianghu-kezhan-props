@@ -1,0 +1,1282 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="data:,">
+<title>江湖客栈道具</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Noto+Serif+SC:wght@400;600;900&display=swap" rel="stylesheet">
+<script>/* qrcodejs 1.0.0 (MIT) 内嵌，离线可用 */
+var QRCode;!function(){function a(a){this.mode=c.MODE_8BIT_BYTE,this.data=a,this.parsedData=[];for(var b=[],d=0,e=this.data.length;e>d;d++){var f=this.data.charCodeAt(d);f>65536?(b[0]=240|(1835008&f)>>>18,b[1]=128|(258048&f)>>>12,b[2]=128|(4032&f)>>>6,b[3]=128|63&f):f>2048?(b[0]=224|(61440&f)>>>12,b[1]=128|(4032&f)>>>6,b[2]=128|63&f):f>128?(b[0]=192|(1984&f)>>>6,b[1]=128|63&f):b[0]=f,this.parsedData=this.parsedData.concat(b)}this.parsedData.length!=this.data.length&&(this.parsedData.unshift(191),this.parsedData.unshift(187),this.parsedData.unshift(239))}function b(a,b){this.typeNumber=a,this.errorCorrectLevel=b,this.modules=null,this.moduleCount=0,this.dataCache=null,this.dataList=[]}function i(a,b){if(void 0==a.length)throw new Error(a.length+"/"+b);for(var c=0;c<a.length&&0==a[c];)c++;this.num=new Array(a.length-c+b);for(var d=0;d<a.length-c;d++)this.num[d]=a[d+c]}function j(a,b){this.totalCount=a,this.dataCount=b}function k(){this.buffer=[],this.length=0}function m(){return"undefined"!=typeof CanvasRenderingContext2D}function n(){var a=!1,b=navigator.userAgent;return/android/i.test(b)&&(a=!0,aMat=b.toString().match(/android ([0-9]\.[0-9])/i),aMat&&aMat[1]&&(a=parseFloat(aMat[1]))),a}function r(a,b){for(var c=1,e=s(a),f=0,g=l.length;g>=f;f++){var h=0;switch(b){case d.L:h=l[f][0];break;case d.M:h=l[f][1];break;case d.Q:h=l[f][2];break;case d.H:h=l[f][3]}if(h>=e)break;c++}if(c>l.length)throw new Error("Too long data");return c}function s(a){var b=encodeURI(a).toString().replace(/\%[0-9a-fA-F]{2}/g,"a");return b.length+(b.length!=a?3:0)}a.prototype={getLength:function(){return this.parsedData.length},write:function(a){for(var b=0,c=this.parsedData.length;c>b;b++)a.put(this.parsedData[b],8)}},b.prototype={addData:function(b){var c=new a(b);this.dataList.push(c),this.dataCache=null},isDark:function(a,b){if(0>a||this.moduleCount<=a||0>b||this.moduleCount<=b)throw new Error(a+","+b);return this.modules[a][b]},getModuleCount:function(){return this.moduleCount},make:function(){this.makeImpl(!1,this.getBestMaskPattern())},makeImpl:function(a,c){this.moduleCount=4*this.typeNumber+17,this.modules=new Array(this.moduleCount);for(var d=0;d<this.moduleCount;d++){this.modules[d]=new Array(this.moduleCount);for(var e=0;e<this.moduleCount;e++)this.modules[d][e]=null}this.setupPositionProbePattern(0,0),this.setupPositionProbePattern(this.moduleCount-7,0),this.setupPositionProbePattern(0,this.moduleCount-7),this.setupPositionAdjustPattern(),this.setupTimingPattern(),this.setupTypeInfo(a,c),this.typeNumber>=7&&this.setupTypeNumber(a),null==this.dataCache&&(this.dataCache=b.createData(this.typeNumber,this.errorCorrectLevel,this.dataList)),this.mapData(this.dataCache,c)},setupPositionProbePattern:function(a,b){for(var c=-1;7>=c;c++)if(!(-1>=a+c||this.moduleCount<=a+c))for(var d=-1;7>=d;d++)-1>=b+d||this.moduleCount<=b+d||(this.modules[a+c][b+d]=c>=0&&6>=c&&(0==d||6==d)||d>=0&&6>=d&&(0==c||6==c)||c>=2&&4>=c&&d>=2&&4>=d?!0:!1)},getBestMaskPattern:function(){for(var a=0,b=0,c=0;8>c;c++){this.makeImpl(!0,c);var d=f.getLostPoint(this);(0==c||a>d)&&(a=d,b=c)}return b},createMovieClip:function(a,b,c){var d=a.createEmptyMovieClip(b,c),e=1;this.make();for(var f=0;f<this.modules.length;f++)for(var g=f*e,h=0;h<this.modules[f].length;h++){var i=h*e,j=this.modules[f][h];j&&(d.beginFill(0,100),d.moveTo(i,g),d.lineTo(i+e,g),d.lineTo(i+e,g+e),d.lineTo(i,g+e),d.endFill())}return d},setupTimingPattern:function(){for(var a=8;a<this.moduleCount-8;a++)null==this.modules[a][6]&&(this.modules[a][6]=0==a%2);for(var b=8;b<this.moduleCount-8;b++)null==this.modules[6][b]&&(this.modules[6][b]=0==b%2)},setupPositionAdjustPattern:function(){for(var a=f.getPatternPosition(this.typeNumber),b=0;b<a.length;b++)for(var c=0;c<a.length;c++){var d=a[b],e=a[c];if(null==this.modules[d][e])for(var g=-2;2>=g;g++)for(var h=-2;2>=h;h++)this.modules[d+g][e+h]=-2==g||2==g||-2==h||2==h||0==g&&0==h?!0:!1}},setupTypeNumber:function(a){for(var b=f.getBCHTypeNumber(this.typeNumber),c=0;18>c;c++){var d=!a&&1==(1&b>>c);this.modules[Math.floor(c/3)][c%3+this.moduleCount-8-3]=d}for(var c=0;18>c;c++){var d=!a&&1==(1&b>>c);this.modules[c%3+this.moduleCount-8-3][Math.floor(c/3)]=d}},setupTypeInfo:function(a,b){for(var c=this.errorCorrectLevel<<3|b,d=f.getBCHTypeInfo(c),e=0;15>e;e++){var g=!a&&1==(1&d>>e);6>e?this.modules[e][8]=g:8>e?this.modules[e+1][8]=g:this.modules[this.moduleCount-15+e][8]=g}for(var e=0;15>e;e++){var g=!a&&1==(1&d>>e);8>e?this.modules[8][this.moduleCount-e-1]=g:9>e?this.modules[8][15-e-1+1]=g:this.modules[8][15-e-1]=g}this.modules[this.moduleCount-8][8]=!a},mapData:function(a,b){for(var c=-1,d=this.moduleCount-1,e=7,g=0,h=this.moduleCount-1;h>0;h-=2)for(6==h&&h--;;){for(var i=0;2>i;i++)if(null==this.modules[d][h-i]){var j=!1;g<a.length&&(j=1==(1&a[g]>>>e));var k=f.getMask(b,d,h-i);k&&(j=!j),this.modules[d][h-i]=j,e--,-1==e&&(g++,e=7)}if(d+=c,0>d||this.moduleCount<=d){d-=c,c=-c;break}}}},b.PAD0=236,b.PAD1=17,b.createData=function(a,c,d){for(var e=j.getRSBlocks(a,c),g=new k,h=0;h<d.length;h++){var i=d[h];g.put(i.mode,4),g.put(i.getLength(),f.getLengthInBits(i.mode,a)),i.write(g)}for(var l=0,h=0;h<e.length;h++)l+=e[h].dataCount;if(g.getLengthInBits()>8*l)throw new Error("code length overflow. ("+g.getLengthInBits()+">"+8*l+")");for(g.getLengthInBits()+4<=8*l&&g.put(0,4);0!=g.getLengthInBits()%8;)g.putBit(!1);for(;;){if(g.getLengthInBits()>=8*l)break;if(g.put(b.PAD0,8),g.getLengthInBits()>=8*l)break;g.put(b.PAD1,8)}return b.createBytes(g,e)},b.createBytes=function(a,b){for(var c=0,d=0,e=0,g=new Array(b.length),h=new Array(b.length),j=0;j<b.length;j++){var k=b[j].dataCount,l=b[j].totalCount-k;d=Math.max(d,k),e=Math.max(e,l),g[j]=new Array(k);for(var m=0;m<g[j].length;m++)g[j][m]=255&a.buffer[m+c];c+=k;var n=f.getErrorCorrectPolynomial(l),o=new i(g[j],n.getLength()-1),p=o.mod(n);h[j]=new Array(n.getLength()-1);for(var m=0;m<h[j].length;m++){var q=m+p.getLength()-h[j].length;h[j][m]=q>=0?p.get(q):0}}for(var r=0,m=0;m<b.length;m++)r+=b[m].totalCount;for(var s=new Array(r),t=0,m=0;d>m;m++)for(var j=0;j<b.length;j++)m<g[j].length&&(s[t++]=g[j][m]);for(var m=0;e>m;m++)for(var j=0;j<b.length;j++)m<h[j].length&&(s[t++]=h[j][m]);return s};for(var c={MODE_NUMBER:1,MODE_ALPHA_NUM:2,MODE_8BIT_BYTE:4,MODE_KANJI:8},d={L:1,M:0,Q:3,H:2},e={PATTERN000:0,PATTERN001:1,PATTERN010:2,PATTERN011:3,PATTERN100:4,PATTERN101:5,PATTERN110:6,PATTERN111:7},f={PATTERN_POSITION_TABLE:[[],[6,18],[6,22],[6,26],[6,30],[6,34],[6,22,38],[6,24,42],[6,26,46],[6,28,50],[6,30,54],[6,32,58],[6,34,62],[6,26,46,66],[6,26,48,70],[6,26,50,74],[6,30,54,78],[6,30,56,82],[6,30,58,86],[6,34,62,90],[6,28,50,72,94],[6,26,50,74,98],[6,30,54,78,102],[6,28,54,80,106],[6,32,58,84,110],[6,30,58,86,114],[6,34,62,90,118],[6,26,50,74,98,122],[6,30,54,78,102,126],[6,26,52,78,104,130],[6,30,56,82,108,134],[6,34,60,86,112,138],[6,30,58,86,114,142],[6,34,62,90,118,146],[6,30,54,78,102,126,150],[6,24,50,76,102,128,154],[6,28,54,80,106,132,158],[6,32,58,84,110,136,162],[6,26,54,82,110,138,166],[6,30,58,86,114,142,170]],G15:1335,G18:7973,G15_MASK:21522,getBCHTypeInfo:function(a){for(var b=a<<10;f.getBCHDigit(b)-f.getBCHDigit(f.G15)>=0;)b^=f.G15<<f.getBCHDigit(b)-f.getBCHDigit(f.G15);return(a<<10|b)^f.G15_MASK},getBCHTypeNumber:function(a){for(var b=a<<12;f.getBCHDigit(b)-f.getBCHDigit(f.G18)>=0;)b^=f.G18<<f.getBCHDigit(b)-f.getBCHDigit(f.G18);return a<<12|b},getBCHDigit:function(a){for(var b=0;0!=a;)b++,a>>>=1;return b},getPatternPosition:function(a){return f.PATTERN_POSITION_TABLE[a-1]},getMask:function(a,b,c){switch(a){case e.PATTERN000:return 0==(b+c)%2;case e.PATTERN001:return 0==b%2;case e.PATTERN010:return 0==c%3;case e.PATTERN011:return 0==(b+c)%3;case e.PATTERN100:return 0==(Math.floor(b/2)+Math.floor(c/3))%2;case e.PATTERN101:return 0==b*c%2+b*c%3;case e.PATTERN110:return 0==(b*c%2+b*c%3)%2;case e.PATTERN111:return 0==(b*c%3+(b+c)%2)%2;default:throw new Error("bad maskPattern:"+a)}},getErrorCorrectPolynomial:function(a){for(var b=new i([1],0),c=0;a>c;c++)b=b.multiply(new i([1,g.gexp(c)],0));return b},getLengthInBits:function(a,b){if(b>=1&&10>b)switch(a){case c.MODE_NUMBER:return 10;case c.MODE_ALPHA_NUM:return 9;case c.MODE_8BIT_BYTE:return 8;case c.MODE_KANJI:return 8;default:throw new Error("mode:"+a)}else if(27>b)switch(a){case c.MODE_NUMBER:return 12;case c.MODE_ALPHA_NUM:return 11;case c.MODE_8BIT_BYTE:return 16;case c.MODE_KANJI:return 10;default:throw new Error("mode:"+a)}else{if(!(41>b))throw new Error("type:"+b);switch(a){case c.MODE_NUMBER:return 14;case c.MODE_ALPHA_NUM:return 13;case c.MODE_8BIT_BYTE:return 16;case c.MODE_KANJI:return 12;default:throw new Error("mode:"+a)}}},getLostPoint:function(a){for(var b=a.getModuleCount(),c=0,d=0;b>d;d++)for(var e=0;b>e;e++){for(var f=0,g=a.isDark(d,e),h=-1;1>=h;h++)if(!(0>d+h||d+h>=b))for(var i=-1;1>=i;i++)0>e+i||e+i>=b||(0!=h||0!=i)&&g==a.isDark(d+h,e+i)&&f++;f>5&&(c+=3+f-5)}for(var d=0;b-1>d;d++)for(var e=0;b-1>e;e++){var j=0;a.isDark(d,e)&&j++,a.isDark(d+1,e)&&j++,a.isDark(d,e+1)&&j++,a.isDark(d+1,e+1)&&j++,(0==j||4==j)&&(c+=3)}for(var d=0;b>d;d++)for(var e=0;b-6>e;e++)a.isDark(d,e)&&!a.isDark(d,e+1)&&a.isDark(d,e+2)&&a.isDark(d,e+3)&&a.isDark(d,e+4)&&!a.isDark(d,e+5)&&a.isDark(d,e+6)&&(c+=40);for(var e=0;b>e;e++)for(var d=0;b-6>d;d++)a.isDark(d,e)&&!a.isDark(d+1,e)&&a.isDark(d+2,e)&&a.isDark(d+3,e)&&a.isDark(d+4,e)&&!a.isDark(d+5,e)&&a.isDark(d+6,e)&&(c+=40);for(var k=0,e=0;b>e;e++)for(var d=0;b>d;d++)a.isDark(d,e)&&k++;var l=Math.abs(100*k/b/b-50)/5;return c+=10*l}},g={glog:function(a){if(1>a)throw new Error("glog("+a+")");return g.LOG_TABLE[a]},gexp:function(a){for(;0>a;)a+=255;for(;a>=256;)a-=255;return g.EXP_TABLE[a]},EXP_TABLE:new Array(256),LOG_TABLE:new Array(256)},h=0;8>h;h++)g.EXP_TABLE[h]=1<<h;for(var h=8;256>h;h++)g.EXP_TABLE[h]=g.EXP_TABLE[h-4]^g.EXP_TABLE[h-5]^g.EXP_TABLE[h-6]^g.EXP_TABLE[h-8];for(var h=0;255>h;h++)g.LOG_TABLE[g.EXP_TABLE[h]]=h;i.prototype={get:function(a){return this.num[a]},getLength:function(){return this.num.length},multiply:function(a){for(var b=new Array(this.getLength()+a.getLength()-1),c=0;c<this.getLength();c++)for(var d=0;d<a.getLength();d++)b[c+d]^=g.gexp(g.glog(this.get(c))+g.glog(a.get(d)));return new i(b,0)},mod:function(a){if(this.getLength()-a.getLength()<0)return this;for(var b=g.glog(this.get(0))-g.glog(a.get(0)),c=new Array(this.getLength()),d=0;d<this.getLength();d++)c[d]=this.get(d);for(var d=0;d<a.getLength();d++)c[d]^=g.gexp(g.glog(a.get(d))+b);return new i(c,0).mod(a)}},j.RS_BLOCK_TABLE=[[1,26,19],[1,26,16],[1,26,13],[1,26,9],[1,44,34],[1,44,28],[1,44,22],[1,44,16],[1,70,55],[1,70,44],[2,35,17],[2,35,13],[1,100,80],[2,50,32],[2,50,24],[4,25,9],[1,134,108],[2,67,43],[2,33,15,2,34,16],[2,33,11,2,34,12],[2,86,68],[4,43,27],[4,43,19],[4,43,15],[2,98,78],[4,49,31],[2,32,14,4,33,15],[4,39,13,1,40,14],[2,121,97],[2,60,38,2,61,39],[4,40,18,2,41,19],[4,40,14,2,41,15],[2,146,116],[3,58,36,2,59,37],[4,36,16,4,37,17],[4,36,12,4,37,13],[2,86,68,2,87,69],[4,69,43,1,70,44],[6,43,19,2,44,20],[6,43,15,2,44,16],[4,101,81],[1,80,50,4,81,51],[4,50,22,4,51,23],[3,36,12,8,37,13],[2,116,92,2,117,93],[6,58,36,2,59,37],[4,46,20,6,47,21],[7,42,14,4,43,15],[4,133,107],[8,59,37,1,60,38],[8,44,20,4,45,21],[12,33,11,4,34,12],[3,145,115,1,146,116],[4,64,40,5,65,41],[11,36,16,5,37,17],[11,36,12,5,37,13],[5,109,87,1,110,88],[5,65,41,5,66,42],[5,54,24,7,55,25],[11,36,12],[5,122,98,1,123,99],[7,73,45,3,74,46],[15,43,19,2,44,20],[3,45,15,13,46,16],[1,135,107,5,136,108],[10,74,46,1,75,47],[1,50,22,15,51,23],[2,42,14,17,43,15],[5,150,120,1,151,121],[9,69,43,4,70,44],[17,50,22,1,51,23],[2,42,14,19,43,15],[3,141,113,4,142,114],[3,70,44,11,71,45],[17,47,21,4,48,22],[9,39,13,16,40,14],[3,135,107,5,136,108],[3,67,41,13,68,42],[15,54,24,5,55,25],[15,43,15,10,44,16],[4,144,116,4,145,117],[17,68,42],[17,50,22,6,51,23],[19,46,16,6,47,17],[2,139,111,7,140,112],[17,74,46],[7,54,24,16,55,25],[34,37,13],[4,151,121,5,152,122],[4,75,47,14,76,48],[11,54,24,14,55,25],[16,45,15,14,46,16],[6,147,117,4,148,118],[6,73,45,14,74,46],[11,54,24,16,55,25],[30,46,16,2,47,17],[8,132,106,4,133,107],[8,75,47,13,76,48],[7,54,24,22,55,25],[22,45,15,13,46,16],[10,142,114,2,143,115],[19,74,46,4,75,47],[28,50,22,6,51,23],[33,46,16,4,47,17],[8,152,122,4,153,123],[22,73,45,3,74,46],[8,53,23,26,54,24],[12,45,15,28,46,16],[3,147,117,10,148,118],[3,73,45,23,74,46],[4,54,24,31,55,25],[11,45,15,31,46,16],[7,146,116,7,147,117],[21,73,45,7,74,46],[1,53,23,37,54,24],[19,45,15,26,46,16],[5,145,115,10,146,116],[19,75,47,10,76,48],[15,54,24,25,55,25],[23,45,15,25,46,16],[13,145,115,3,146,116],[2,74,46,29,75,47],[42,54,24,1,55,25],[23,45,15,28,46,16],[17,145,115],[10,74,46,23,75,47],[10,54,24,35,55,25],[19,45,15,35,46,16],[17,145,115,1,146,116],[14,74,46,21,75,47],[29,54,24,19,55,25],[11,45,15,46,46,16],[13,145,115,6,146,116],[14,74,46,23,75,47],[44,54,24,7,55,25],[59,46,16,1,47,17],[12,151,121,7,152,122],[12,75,47,26,76,48],[39,54,24,14,55,25],[22,45,15,41,46,16],[6,151,121,14,152,122],[6,75,47,34,76,48],[46,54,24,10,55,25],[2,45,15,64,46,16],[17,152,122,4,153,123],[29,74,46,14,75,47],[49,54,24,10,55,25],[24,45,15,46,46,16],[4,152,122,18,153,123],[13,74,46,32,75,47],[48,54,24,14,55,25],[42,45,15,32,46,16],[20,147,117,4,148,118],[40,75,47,7,76,48],[43,54,24,22,55,25],[10,45,15,67,46,16],[19,148,118,6,149,119],[18,75,47,31,76,48],[34,54,24,34,55,25],[20,45,15,61,46,16]],j.getRSBlocks=function(a,b){var c=j.getRsBlockTable(a,b);if(void 0==c)throw new Error("bad rs block @ typeNumber:"+a+"/errorCorrectLevel:"+b);for(var d=c.length/3,e=[],f=0;d>f;f++)for(var g=c[3*f+0],h=c[3*f+1],i=c[3*f+2],k=0;g>k;k++)e.push(new j(h,i));return e},j.getRsBlockTable=function(a,b){switch(b){case d.L:return j.RS_BLOCK_TABLE[4*(a-1)+0];case d.M:return j.RS_BLOCK_TABLE[4*(a-1)+1];case d.Q:return j.RS_BLOCK_TABLE[4*(a-1)+2];case d.H:return j.RS_BLOCK_TABLE[4*(a-1)+3];default:return void 0}},k.prototype={get:function(a){var b=Math.floor(a/8);return 1==(1&this.buffer[b]>>>7-a%8)},put:function(a,b){for(var c=0;b>c;c++)this.putBit(1==(1&a>>>b-c-1))},getLengthInBits:function(){return this.length},putBit:function(a){var b=Math.floor(this.length/8);this.buffer.length<=b&&this.buffer.push(0),a&&(this.buffer[b]|=128>>>this.length%8),this.length++}};var l=[[17,14,11,7],[32,26,20,14],[53,42,32,24],[78,62,46,34],[106,84,60,44],[134,106,74,58],[154,122,86,64],[192,152,108,84],[230,180,130,98],[271,213,151,119],[321,251,177,137],[367,287,203,155],[425,331,241,177],[458,362,258,194],[520,412,292,220],[586,450,322,250],[644,504,364,280],[718,560,394,310],[792,624,442,338],[858,666,482,382],[929,711,509,403],[1003,779,565,439],[1091,857,611,461],[1171,911,661,511],[1273,997,715,535],[1367,1059,751,593],[1465,1125,805,625],[1528,1190,868,658],[1628,1264,908,698],[1732,1370,982,742],[1840,1452,1030,790],[1952,1538,1112,842],[2068,1628,1168,898],[2188,1722,1228,958],[2303,1809,1283,983],[2431,1911,1351,1051],[2563,1989,1423,1093],[2699,2099,1499,1139],[2809,2213,1579,1219],[2953,2331,1663,1273]],o=function(){var a=function(a,b){this._el=a,this._htOption=b};return a.prototype.draw=function(a){function g(a,b){var c=document.createElementNS("http://www.w3.org/2000/svg",a);for(var d in b)b.hasOwnProperty(d)&&c.setAttribute(d,b[d]);return c}var b=this._htOption,c=this._el,d=a.getModuleCount();Math.floor(b.width/d),Math.floor(b.height/d),this.clear();var h=g("svg",{viewBox:"0 0 "+String(d)+" "+String(d),width:"100%",height:"100%",fill:b.colorLight});h.setAttributeNS("http://www.w3.org/2000/xmlns/","xmlns:xlink","http://www.w3.org/1999/xlink"),c.appendChild(h),h.appendChild(g("rect",{fill:b.colorDark,width:"1",height:"1",id:"template"}));for(var i=0;d>i;i++)for(var j=0;d>j;j++)if(a.isDark(i,j)){var k=g("use",{x:String(i),y:String(j)});k.setAttributeNS("http://www.w3.org/1999/xlink","href","#template"),h.appendChild(k)}},a.prototype.clear=function(){for(;this._el.hasChildNodes();)this._el.removeChild(this._el.lastChild)},a}(),p="svg"===document.documentElement.tagName.toLowerCase(),q=p?o:m()?function(){function a(){this._elImage.src=this._elCanvas.toDataURL("image/png"),this._elImage.style.display="block",this._elCanvas.style.display="none"}function d(a,b){var c=this;if(c._fFail=b,c._fSuccess=a,null===c._bSupportDataURI){var d=document.createElement("img"),e=function(){c._bSupportDataURI=!1,c._fFail&&_fFail.call(c)},f=function(){c._bSupportDataURI=!0,c._fSuccess&&c._fSuccess.call(c)};return d.onabort=e,d.onerror=e,d.onload=f,d.src="data:image/gif;base64,iVBORw0KGgoAAAANSUhEUgAAAAUAAAAFCAYAAACNbyblAAAAHElEQVQI12P4//8/w38GIAXDIBKE0DHxgljNBAAO9TXL0Y4OHwAAAABJRU5ErkJggg==",void 0}c._bSupportDataURI===!0&&c._fSuccess?c._fSuccess.call(c):c._bSupportDataURI===!1&&c._fFail&&c._fFail.call(c)}if(this._android&&this._android<=2.1){var b=1/window.devicePixelRatio,c=CanvasRenderingContext2D.prototype.drawImage;CanvasRenderingContext2D.prototype.drawImage=function(a,d,e,f,g,h,i,j){if("nodeName"in a&&/img/i.test(a.nodeName))for(var l=arguments.length-1;l>=1;l--)arguments[l]=arguments[l]*b;else"undefined"==typeof j&&(arguments[1]*=b,arguments[2]*=b,arguments[3]*=b,arguments[4]*=b);c.apply(this,arguments)}}var e=function(a,b){this._bIsPainted=!1,this._android=n(),this._htOption=b,this._elCanvas=document.createElement("canvas"),this._elCanvas.width=b.width,this._elCanvas.height=b.height,a.appendChild(this._elCanvas),this._el=a,this._oContext=this._elCanvas.getContext("2d"),this._bIsPainted=!1,this._elImage=document.createElement("img"),this._elImage.style.display="none",this._el.appendChild(this._elImage),this._bSupportDataURI=null};return e.prototype.draw=function(a){var b=this._elImage,c=this._oContext,d=this._htOption,e=a.getModuleCount(),f=d.width/e,g=d.height/e,h=Math.round(f),i=Math.round(g);b.style.display="none",this.clear();for(var j=0;e>j;j++)for(var k=0;e>k;k++){var l=a.isDark(j,k),m=k*f,n=j*g;c.strokeStyle=l?d.colorDark:d.colorLight,c.lineWidth=1,c.fillStyle=l?d.colorDark:d.colorLight,c.fillRect(m,n,f,g),c.strokeRect(Math.floor(m)+.5,Math.floor(n)+.5,h,i),c.strokeRect(Math.ceil(m)-.5,Math.ceil(n)-.5,h,i)}this._bIsPainted=!0},e.prototype.makeImage=function(){this._bIsPainted&&d.call(this,a)},e.prototype.isPainted=function(){return this._bIsPainted},e.prototype.clear=function(){this._oContext.clearRect(0,0,this._elCanvas.width,this._elCanvas.height),this._bIsPainted=!1},e.prototype.round=function(a){return a?Math.floor(1e3*a)/1e3:a},e}():function(){var a=function(a,b){this._el=a,this._htOption=b};return a.prototype.draw=function(a){for(var b=this._htOption,c=this._el,d=a.getModuleCount(),e=Math.floor(b.width/d),f=Math.floor(b.height/d),g=['<table style="border:0;border-collapse:collapse;">'],h=0;d>h;h++){g.push("<tr>");for(var i=0;d>i;i++)g.push('<td style="border:0;border-collapse:collapse;padding:0;margin:0;width:'+e+"px;height:"+f+"px;background-color:"+(a.isDark(h,i)?b.colorDark:b.colorLight)+';"></td>');g.push("</tr>")}g.push("</table>"),c.innerHTML=g.join("");var j=c.childNodes[0],k=(b.width-j.offsetWidth)/2,l=(b.height-j.offsetHeight)/2;k>0&&l>0&&(j.style.margin=l+"px "+k+"px")},a.prototype.clear=function(){this._el.innerHTML=""},a}();QRCode=function(a,b){if(this._htOption={width:256,height:256,typeNumber:4,colorDark:"#000000",colorLight:"#ffffff",correctLevel:d.H},"string"==typeof b&&(b={text:b}),b)for(var c in b)this._htOption[c]=b[c];"string"==typeof a&&(a=document.getElementById(a)),this._android=n(),this._el=a,this._oQRCode=null,this._oDrawing=new q(this._el,this._htOption),this._htOption.text&&this.makeCode(this._htOption.text)},QRCode.prototype.makeCode=function(a){this._oQRCode=new b(r(a,this._htOption.correctLevel),this._htOption.correctLevel),this._oQRCode.addData(a),this._oQRCode.make(),this._el.title=a,this._oDrawing.draw(this._oQRCode),this.makeImage()},QRCode.prototype.makeImage=function(){"function"==typeof this._oDrawing.makeImage&&(!this._android||this._android>=3)&&this._oDrawing.makeImage()},QRCode.prototype.clear=function(){this._oDrawing.clear()},QRCode.CorrectLevel=d}();
+</script>
+<style>
+:root{
+  --bg:#101216; --panel:#1a1d24; --panel2:#20242e; --line:#2e333f;
+  --ink:#ece3d0; --dim:#a89e88; --faint:#6f6a5c;
+  --red:#c0452f; --red-d:#93301f; --gold:#c9a45c; --iron:#262b34; --iron2:#313844;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{
+  background:
+    radial-gradient(120% 60% at 50% -10%, #232833 0%, rgba(35,40,51,0) 60%),
+    radial-gradient(90% 50% at 50% 115%, rgba(147,48,31,.16) 0%, rgba(147,48,31,0) 60%),
+    var(--bg);
+  color:var(--ink);
+  font-family:"Noto Serif SC","Songti SC","STSong",serif;
+  min-height:100vh;
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+}
+button,input{font-family:inherit}
+button{min-height:40px;cursor:pointer}
+.wrap{max-width:560px;margin:0 auto;padding:20px 16px 48px}
+.calli{font-family:"Ma Shan Zheng","Noto Serif SC",serif;font-weight:400}
+.hidden{display:none!important}
+
+/* ---------- 首页 ---------- */
+.home{min-height:88vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px 16px}
+.home .inn{font-size:15px;letter-spacing:.55em;text-indent:.55em;color:var(--gold);margin:0 0 6px}
+.home h1{font-size:44px;margin:0 0 4px;letter-spacing:.14em;text-indent:.14em;font-weight:900}
+.home .sub{color:var(--dim);font-size:14px;letter-spacing:.3em;text-indent:.3em;margin:0 0 26px}
+.home .tie{width:min(64vw,250px);filter:drop-shadow(0 18px 28px rgba(0,0,0,.55))}
+.home form{margin-top:30px;width:min(88vw,320px)}
+.code-row{display:flex;gap:10px}
+.code-row input{
+  flex:1;min-width:0;height:48px;border-radius:10px;border:1px solid var(--line);
+  background:rgba(26,29,36,.85);color:var(--ink);font-size:17px;text-align:center;
+  letter-spacing:.2em;outline:none;padding:0 10px;
+}
+.code-row input:focus{border-color:var(--gold)}
+.code-row input::placeholder{color:var(--faint);letter-spacing:.15em;font-size:15px}
+.btn{
+  height:48px;padding:0 22px;border:none;border-radius:10px;background:var(--red);
+  color:#f7ead9;font-size:16px;letter-spacing:.25em;text-indent:.25em;font-weight:600;
+  box-shadow:0 6px 16px rgba(147,48,31,.35);
+}
+.btn:active{background:var(--red-d)}
+.home .hint{margin-top:16px;color:var(--faint);font-size:13px;letter-spacing:.2em}
+@keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-7px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(3px)}}
+.shake{animation:shake .4s ease}
+
+/* ---------- 个人页 ---------- */
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:6px}
+.topbar .who{font-size:13px;color:var(--dim);letter-spacing:.25em}
+.exit{background:none;border:1px solid var(--line);color:var(--dim);border-radius:999px;
+  padding:0 16px;height:36px;font-size:13px;letter-spacing:.2em}
+.p-head{text-align:center;padding:10px 0 4px}
+.p-head h2{font-size:34px;margin:0;letter-spacing:.2em;text-indent:.2em;font-weight:900}
+.p-head .role{color:var(--gold);font-size:14px;letter-spacing:.4em;text-indent:.4em;margin-top:6px}
+.p-head .rule{width:56px;height:2px;background:var(--red);margin:16px auto 0;border-radius:2px}
+
+.card{
+  background:linear-gradient(180deg,var(--panel2),var(--panel));
+  border:1px solid var(--line);border-radius:16px;
+  padding:20px 18px 16px;margin-top:18px;
+  box-shadow:0 10px 24px rgba(0,0,0,.35);
+}
+.card .tag{font-size:12px;color:var(--gold);letter-spacing:.45em;margin:0 0 4px}
+.card h3{font-size:21px;margin:0 0 6px;letter-spacing:.12em;font-weight:900}
+.card .intro{color:var(--dim);font-size:14.5px;line-height:1.75;margin:0}
+.card .stage{margin:14px 0 6px;display:flex;justify-content:center}
+.card .act{margin-top:10px;text-align:center;color:var(--faint);font-size:13px;letter-spacing:.18em;min-height:20px}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.rise{animation:rise .55s ease both}
+@media (prefers-reduced-motion:reduce){.rise,.shake{animation:none}}
+
+/* 请帖 */
+.tie-svg{width:min(62vw,230px)}
+.tie-meta{display:flex;justify-content:center;gap:26px;margin-top:8px;color:var(--dim);font-size:14px;letter-spacing:.15em}
+.tie-meta b{color:var(--ink);font-weight:600}
+
+/* 翻面（假令/铜牌/拼令背面） */
+.flip{perspective:900px;width:min(52vw,190px);aspect-ratio:3/4.1;cursor:pointer}
+.flip-inner{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .7s cubic-bezier(.3,.7,.3,1)}
+.flip.flipped .flip-inner{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;
+  border-radius:18px;display:flex;align-items:center;justify-content:center}
+.face.back{transform:rotateY(180deg)}
+.iron-face{
+  background:linear-gradient(150deg,var(--iron2),#1b1f27 55%,#232833);
+  border:1px solid #454e5e;
+  box-shadow:inset 0 0 0 6px rgba(0,0,0,.25),inset 0 0 34px rgba(0,0,0,.6),0 14px 26px rgba(0,0,0,.5);
+}
+.iron-face::after{content:"";position:absolute;inset:10px;border:1px solid rgba(201,164,92,.4);border-radius:12px;pointer-events:none}
+.face .big{font-size:64px;font-weight:900;letter-spacing:.1em;color:var(--ink);text-shadow:0 2px 0 rgba(0,0,0,.7)}
+.face .vert{writing-mode:vertical-rl;font-size:34px;font-weight:900;letter-spacing:.32em;color:var(--ink);text-shadow:0 2px 0 rgba(0,0,0,.7)}
+
+/* 专属道具 svg */
+.prop-svg{width:min(58vw,210px);height:auto}
+.tappable{cursor:pointer}
+@keyframes swing{0%,100%{transform:rotate(0)}25%{transform:rotate(7deg)}55%{transform:rotate(-6deg)}80%{transform:rotate(3deg)}}
+.swinging{animation:swing .8s ease;transform-origin:50% 8%}
+@keyframes knock{0%{transform:translateY(0) rotate(0)}35%{transform:translateY(7px) rotate(-4deg)}55%{transform:translateY(0)}75%{transform:translateY(3px)}100%{transform:none}}
+.knocking{animation:knock .45s ease}
+@keyframes wobble{0%,100%{transform:rotate(0)}20%{transform:rotate(-9deg)}45%{transform:rotate(8deg)}70%{transform:rotate(-4deg)}}
+.wobbling{animation:wobble .7s ease;transform-origin:50% 20%}
+.lamp-glow{opacity:0;transition:opacity .6s ease}
+.lit .lamp-glow{opacity:1}
+.fan-blades{transform-origin:60px 78px;transition:transform .6s ease}
+.fan-open .fan-blades{transform:scaleX(1)}
+.fan-closed .fan-blades{transform:scaleX(.14)}
+
+/* 菜单 */
+.menu-list{width:min(78vw,300px);background:linear-gradient(180deg,#f0e6cf,#e6d9bc);color:#3a2f22;
+  border-radius:6px;padding:18px 22px 14px;box-shadow:0 12px 24px rgba(0,0,0,.45)}
+.menu-list h4{margin:0 0 4px;text-align:center;font-size:19px;letter-spacing:.35em;text-indent:.35em;font-weight:900}
+.menu-list .m-sub{text-align:center;color:#8a7350;font-size:12px;letter-spacing:.3em;margin-bottom:12px}
+.menu-list ul{list-style:none;margin:0;padding:0}
+.menu-list li{display:flex;align-items:baseline;gap:8px;padding:7px 0;border-bottom:1px dashed #c9b78f;font-size:16px;letter-spacing:.12em}
+.menu-list li:last-child{border-bottom:none}
+.menu-list li i{flex:1;border-bottom:1px dotted #bfa87e;transform:translateY(-4px)}
+.menu-list li span{color:#8a3b26;font-size:13px;letter-spacing:.1em}
+
+/* 投票 */
+.vote-paper{width:100%;max-width:420px;background:linear-gradient(180deg,#f0e6cf,#e8dcbf);color:#3a2f22;
+  border-radius:6px;padding:18px 18px 16px;box-shadow:0 12px 24px rgba(0,0,0,.45);position:relative;overflow:hidden}
+.vote-paper h4{margin:0 0 2px;text-align:center;font-size:18px;letter-spacing:.4em;text-indent:.4em;font-weight:900}
+.vote-paper .v-sub{text-align:center;color:#8a7350;font-size:12.5px;letter-spacing:.15em;margin-bottom:14px}
+.vote-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;position:relative}
+.vote-name{position:relative;height:52px;border:1px solid #c9b78f;border-radius:8px;background:rgba(255,252,244,.55);
+  color:#3a2f22;font-size:18px;letter-spacing:.3em;text-indent:.3em;font-weight:600}
+.vote-name:active{background:#f7efdb}
+.stamp{position:absolute;right:6px;top:50%;width:40px;height:40px;margin-top:-20px;border-radius:50%;
+  border:2.5px solid var(--red);color:var(--red);display:flex;align-items:center;justify-content:center;
+  font-size:19px;font-weight:900;transform:rotate(-14deg) scale(2.2);opacity:0;pointer-events:none;
+  background:rgba(192,69,47,.08)}
+.stamp.on{opacity:.92;transform:rotate(-14deg) scale(1);transition:transform .22s cubic-bezier(.2,1.6,.4,1),opacity .15s}
+.vote-done{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;
+  background:rgba(240,230,207,.55);backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px);
+  opacity:0;pointer-events:none;transition:opacity .5s ease}
+.vote-done.on{opacity:1;pointer-events:auto}
+.vote-done .vd-t{font-size:21px;font-weight:900;letter-spacing:.35em;text-indent:.35em;color:#4a3a26}
+.vote-done .vd-s{font-size:13px;color:#8a7350;letter-spacing:.2em}
+.vote-done button{margin-top:8px;background:none;border:1px solid #bfa87e;color:#8a7350;border-radius:999px;
+  padding:0 18px;height:36px;font-size:13px;letter-spacing:.2em}
+
+/* 信件 */
+.envelope{width:min(80vw,320px);cursor:pointer}
+.letter{background:linear-gradient(180deg,#f2e9d3,#eadfc4);color:#38301f;border-radius:6px;
+  padding:26px 24px 20px;box-shadow:0 14px 28px rgba(0,0,0,.5);width:100%}
+.letter p{margin:0 0 12px;font-size:16.5px;line-height:1.95;letter-spacing:.04em}
+.letter p:last-child{margin-bottom:0}
+.letter .sign{text-align:right;margin-top:18px}
+.letter .seal{display:inline-flex;width:34px;height:34px;background:var(--red);color:#f7ead9;border-radius:5px;
+  align-items:center;justify-content:center;font-size:17px;font-weight:900;transform:rotate(-4deg);margin-left:8px;vertical-align:-8px}
+
+/* 镖箱 */
+.box-wrap{width:min(84vw,340px)}
+.box-lid{transform-origin:50% 100%;transition:transform 1s cubic-bezier(.3,.7,.3,1)}
+.box-open .box-lid{transform:translateY(-46px) rotate(-7deg);opacity:.92}
+.box-inside{opacity:0;transform:translateY(10px);transition:opacity .7s ease .35s,transform .7s ease .35s}
+.box-open .box-inside{opacity:1;transform:none}
+.rope{transition:opacity .5s ease}
+.box-open .rope{opacity:0}
+.tai{margin:14px auto 0;max-width:340px;background:linear-gradient(150deg,var(--iron2),#1b1f27);
+  border:1px solid #454e5e;border-radius:14px;padding:20px 18px;text-align:center;
+  box-shadow:inset 0 0 30px rgba(0,0,0,.55)}
+.tai .hole{width:96px;height:76px;margin:0 auto 12px;border-radius:12px;background:#0c0e12;
+  border:1px solid #3a4250;box-shadow:inset 0 6px 16px rgba(0,0,0,.9);display:flex;align-items:center;justify-content:center;
+  color:#565e6e;font-size:12px;letter-spacing:.3em;text-indent:.3em}
+.tai p{margin:0;color:var(--dim);font-size:15px;line-height:1.9;letter-spacing:.14em}
+.tai p b{color:var(--ink);font-weight:600}
+
+/* 青布酒坛 */
+.jar-cloth{transition:transform .8s ease,opacity .8s ease;transform-origin:85% 30%}
+.jar-open .jar-cloth{transform:translate(26px,-20px) rotate(24deg);opacity:.25}
+.jar-aroma{opacity:0;transition:opacity .8s ease .3s}
+.jar-open .jar-aroma{opacity:1}
+
+/* 拼令 */
+.puzzle{position:relative;margin:6px auto 0}
+.plaque-slot{position:relative;margin:0 auto;border:1.5px dashed #454e5e;border-radius:20px;
+  background:rgba(0,0,0,.28);box-shadow:inset 0 0 30px rgba(0,0,0,.5)}
+.plaque-slot .ghost{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+  writing-mode:vertical-rl;font-size:34px;font-weight:900;letter-spacing:.32em;color:rgba(236,227,208,.13)}
+.slot-cell{position:absolute;border:1px dashed rgba(201,164,92,.22);cursor:pointer}
+.slot-cell.hint{border-color:rgba(201,164,92,.75);background:rgba(201,164,92,.08)}
+.tray{position:relative;overflow:hidden;margin:16px auto 0;border:1px solid var(--line);border-radius:14px;
+  background:rgba(0,0,0,.22)}
+.piece{position:absolute;overflow:hidden;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;
+  filter:drop-shadow(0 6px 10px rgba(0,0,0,.5))}
+.piece:active{cursor:grabbing}
+.piece.selected{outline:2px solid var(--gold);outline-offset:2px}
+.piece .clone{position:absolute;left:0;top:0;pointer-events:none}
+.piece.snapped{filter:none;cursor:default}
+.face-clone{position:relative;border-radius:20px;overflow:hidden;
+  background:linear-gradient(150deg,var(--iron2),#1b1f27 55%,#232833);
+  box-shadow:inset 0 0 0 1px #454e5e,inset 0 0 34px rgba(0,0,0,.6)}
+.face-clone::after{content:"";position:absolute;inset:10px;border:1px solid rgba(201,164,92,.45);border-radius:13px}
+.face-clone .vert{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+  writing-mode:vertical-rl;font-weight:900;letter-spacing:.3em;color:var(--ink);text-shadow:0 2px 0 rgba(0,0,0,.7)}
+.face-clone .seal-dot{position:absolute;right:16%;bottom:9%;width:30px;height:30px;background:var(--red);
+  color:#f7ead9;border-radius:5px;display:flex;align-items:center;justify-content:center;font-size:15px;
+  font-weight:900;transform:rotate(-5deg)}
+.puzzle-done{margin:6px auto 0}
+@keyframes glowpulse{0%,100%{box-shadow:0 0 0 rgba(201,164,92,0)}50%{box-shadow:0 0 44px rgba(201,164,92,.45)}}
+.glowing{animation:glowpulse 1.6s ease 2;border-radius:20px}
+
+/* 口令推进 */
+.advance{margin-top:26px;border:1px dashed var(--line);border-radius:16px;padding:18px}
+.advance p{margin:0 0 12px;text-align:center;color:var(--faint);font-size:13px;letter-spacing:.3em;text-indent:.3em}
+
+/* DM */
+.dm-codes{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.dm-codes div{border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:14px;color:var(--dim);letter-spacing:.1em}
+.dm-codes b{color:var(--gold);font-size:17px;letter-spacing:.3em;margin-right:8px}
+.tie-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:14px}
+.tie-grid figure{margin:0;text-align:center}
+.tie-grid svg{width:100%;height:auto}
+.tie-grid .tie-svg{width:100%}
+.qr-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px}
+.qr-cell{background:#f7f2e4;border-radius:12px;padding:16px 10px 12px;text-align:center;color:#38301f}
+.qr-cell .qr-box{display:flex;justify-content:center;min-height:150px;align-items:center}
+.qr-cell .qr-box img,.qr-cell .qr-box canvas{width:150px;height:150px}
+.qr-cell .qr-name{font-size:19px;font-weight:900;letter-spacing:.3em;text-indent:.3em;margin-top:10px}
+.qr-cell .qr-sub{font-size:12.5px;color:#8a7350;letter-spacing:.2em;margin-top:3px}
+.qr-cell .qr-url{font-size:10.5px;color:#a08c66;word-break:break-all;margin-top:6px;line-height:1.5}
+.qr-dl{margin-top:10px;background:none;border:1px solid #bfa87e;color:#8a5a2b;border-radius:999px;
+  padding:0 16px;height:36px;font-size:13px;letter-spacing:.15em}
+.qr-box img{-webkit-touch-callout:default;user-select:auto;-webkit-user-select:auto;cursor:pointer;background:#fff}
+.qr-save-hint{font-size:12.5px;color:#8a5a2b;letter-spacing:.12em;margin-top:8px;line-height:1.6}
+.qr-overlay{position:fixed;inset:0;z-index:60;background:rgba(10,11,14,.92);overflow-y:auto;
+  padding:28px 18px calc(28px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+.qr-overlay .sheet{max-width:520px;margin:0 auto;background:#f7f2e4;color:#38301f;border-radius:16px;
+  padding:26px 20px 22px;text-align:center}
+.qr-overlay .sheet h4{margin:0 0 4px;font-size:22px;letter-spacing:.3em;text-indent:.3em;font-weight:900}
+.qr-overlay .sheet .o-sub{color:#8a7350;font-size:13px;letter-spacing:.18em;margin-bottom:16px;line-height:1.8}
+.qr-overlay .big-qr{width:min(78vw,340px);height:auto;background:#fff;padding:10px;border-radius:10px;
+  -webkit-touch-callout:default;user-select:auto;-webkit-user-select:auto}
+.qr-overlay .o-hint{margin-top:16px;font-size:16px;font-weight:600;color:#93301f;letter-spacing:.14em;line-height:1.9}
+.qr-overlay .o-close{margin-top:18px;background:var(--red);border:none;color:#f7ead9;border-radius:999px;
+  padding:0 34px;height:46px;font-size:15px;letter-spacing:.3em;text-indent:.3em}
+.qr-overlay .sheet-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.qr-overlay .sheet-grid figure{margin:0}
+.qr-overlay .sheet-grid img{width:100%;height:auto;background:#fff;padding:6px;border-radius:8px;
+  -webkit-touch-callout:default;user-select:auto;-webkit-user-select:auto}
+.qr-overlay .sheet-grid figcaption{font-size:16px;font-weight:900;letter-spacing:.25em;text-indent:.25em;margin-top:8px}
+.qr-overlay .sheet-grid .o-role{font-size:12px;color:#8a7350;letter-spacing:.15em;margin-top:2px}
+.dl-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.dl-btn{background:rgba(0,0,0,.22);border:1px solid var(--line);color:var(--ink);border-radius:10px;
+  min-height:48px;padding:8px 10px;font-size:15px;letter-spacing:.12em;line-height:1.45}
+.dl-btn span{display:block;color:var(--faint);font-size:12px;letter-spacing:.15em}
+.dl-btn:active{border-color:var(--gold)}
+.dl-wide{width:100%;margin-top:14px}
+.dl-wide:disabled{opacity:.45;box-shadow:none}
+@media print{body{background:#fff}.topbar,.advance,.foot-note{display:none}}
+.tie-grid figcaption{font-size:12.5px;color:var(--dim);letter-spacing:.15em;margin-top:4px}
+@media (max-width:420px){.tie-grid{grid-template-columns:repeat(4,1fr);gap:6px}}
+.foot-note{text-align:center;color:var(--faint);font-size:12.5px;letter-spacing:.15em;margin-top:26px;line-height:1.9}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>window.__OFFLINE_R__="";</script>
+<script>
+"use strict";
+/* ============ 数据 ============ */
+var PEOPLE = {
+  "沈惊鸿":{role:"试菜先生",props:["spoon","chopsticks","menu","tastecard"]},
+  "江砚白":{role:"街口茶楼说书人",props:["fan","xingmu","huaben","teacup"]},
+  "陆沉舟":{role:"酒窖管事",props:["jar","cellarkey","ledger","dipper"]},
+  "白鹤鸣":{role:"跑堂",props:["keys","tray","towel","baiMenu"]},
+  "萧无醉":{role:"酒客",props:["gourd","winebowl","sealedjar","winecontract"]},
+  "时照":{role:"掌灯人",props:["lamp","lampscissors","shadowbox","firestarter"]},
+  "顾长风":{role:"长风镖行镖头",props:["box","escortflag","guDao","escortslip"]},
+  "燕七":{role:"六扇门捕快",props:["badge","nightpatrol","booklet","coins","dao"]}
+};
+var ORDER = ["沈惊鸿","江砚白","陆沉舟","白鹤鸣","萧无醉","时照","顾长风","燕七"];
+/* 每人一枚随机入席码，只出现在各自二维码里，猜不到、串不了 */
+var SLUGS = {"沈惊鸿":"rekr54gdb3fr","江砚白":"2qri3xiell1i","陆沉舟":"ymf20e4aab84","白鹤鸣":"vrgsdamw40pv",
+  "萧无醉":"paofck44nhwq","时照":"7c7ow4xbu5j1","顾长风":"qwnhaqwxl8b9","燕七":"z5zht871uccs","谢长明":"ng0b07sxpbcr"};
+var STAGE_CODES = {"验令":1,"投票":2,"子时":3,"开箱":4,"拼令":5};
+/* 公开链接（扫码入口）；二维码在此链接后加 #r=各人入席码，hash 不会被中转吞掉 */
+var PUBLIC_BASE = "https://muse.ai/s/jiang-hu-ke-zhan-dao-ju-xcm70yxbxe7mjy/H2kmo5nwk9mgwCt9rUyNkxG3NmzfF5xUWhMPp4JgIyY";
+
+var LETTER_ZISHI = [
+  "长明：","见字如面。",
+  "想必你拆信的时候，匣已经开过了；匣里那枚令，你也该看到了。那枚，不是外公留给你的。真正要给你的，在别处。",
+  "顾长风应当也到了。让他把他带来的那只箱子打开吧。",
+  "外公不在跟前，这桌酒你一个人撑着，辛苦了。"
+];
+var LETTER_LONG = [
+  "长明：","见字如面。",
+  "你打开这只箱子，只看见空胎，心里还是会一沉，别急，真令没丢。",
+  "匣里那枚，是我换下的；箱里这只，也是我留的。原先那枚盟主令，我改制成了江湖同行令。",
+  "胎上刻着那行字：此令已空。空处，已由九人填满。想必你也明白了。",
+  "这封信，明面上写给你，但其实是说给你们九个人听的。不是什么大道理，却是我这些年看在眼里、想跟你们说的话。",
+  "大家都在，便都听听。",
+  "长明，你头一回做掌柜，事事想自己撑。可一间店不是一个人撑起来的。往后别只低头看账，也抬头看看人。",
+  "惊鸿，你舌头刁，心不坏，我知道。可菜有菜的毛病，人有人的难处，不是一口就能尝透的。往后别只认菜，也认认人；该骂的骂，该留的留。",
+  "砚白，你说书，说到要紧处总爱停一停。书上停一拍，是钩人的心；放在人身上，停久了，人心就凉了。往后该讲完的讲完，该说透的说透。",
+  "沉舟，你管酒，什么话都往坛里封。酒封久了香，话封久了，就没人知道坛里装的是什么了。往后有难处，别总自己扛；这桌人，不是外人。",
+  "鹤鸣，你自小在店里跑，店里的门你熟，钥匙一串挂腰上。可你要记住，门不是只拿来关的。有时留一扇门，比锁得紧更重要。",
+  "无醉，你爱酒，也爱个虚名。我不拦你喝，只劝你一句：酒桌上让人叫一声“酒仙”不算本事，喝到最后还肯替朋友挡一句话、伸一把手，那才叫酒品。往后少吹些，多做些。",
+  "时照，你话少，灯却掌得稳。灯是照路的，也是照人的。你照了这些年别人，往后也让人照照你；心里有暗处，别总自己捂着。",
+  "长风，你走镖，认一个“信”字。货在人在，我知道。可货是死的，人是活的；箱子里装的再要紧，也没有押镖的人要紧。往后别只顾着箱子，也顾顾自己，顾顾身边人。",
+  "燕七，你当捕快，眼里有案子，手里有刀。可案子断得清，不算最大的本事；让人肯在这条街上走，夜里敢开门，才是本事。往后办案，别把自己办成一块铁。",
+  "你们九个，一个守店，一个守灶，一个守书，一个守酒，一个守门，一个守义，一个守灯，一个守镖，一个守街。我看了这些年，守来守去，守的都是人。",
+  "守店，守的是四方风尘，有处可歇。",
+  "守灶，守的是灶火不冷，三餐有味。",
+  "守书，守的是旧事不湮，后人可听。",
+  "守酒，守的是难言心事，有处可倾。",
+  "守门，守的是夜深归客，犹能叩门。",
+  "守义，守的是江湖路远，一诺不负。",
+  "守灯，守的是长夜有尽，归途有光。",
+  "守镖，守的是关山万里，托付不空。",
+  "守街，守的是市井烟火，不惊不扰。",
+  "人守住了，店才像店，家才像家。",
+  "至于真令我已经托付给信赖的人了。"
+];
+/* ============ SVG 道具图 ============ */
+var tieSeq=0;
+function tieSVG(name){
+  var gid="iron"+(++tieSeq);
+  return '<svg class="tie-svg" viewBox="0 0 200 150" role="img" aria-label="玄铁请帖">'
+  +'<defs><linearGradient id="'+gid+'" x1="0" y1="0" x2="1" y2="1">'
+  +'<stop offset="0" stop-color="#39414f"/><stop offset=".55" stop-color="#1d212a"/><stop offset="1" stop-color="#2b313d"/></linearGradient></defs>'
+  +'<path d="M28 18 L150 8 L182 44 L172 128 L96 142 L22 118 L12 58 Z" fill="url(#'+gid+')" stroke="#565f70" stroke-width="1.6"/>'
+  +'<path d="M36 28 L144 19 L171 48 L163 118 L96 131 L31 109 L22 59 Z" fill="none" stroke="rgba(201,164,92,.5)" stroke-width="1"/>'
+  +'<circle cx="42" cy="42" r="5" fill="none" stroke="#c9a45c" stroke-width="1.6"/>'
+  +'<text x="102" y="66" text-anchor="middle" font-size="27" font-weight="900" fill="#ece3d0" letter-spacing="6" font-family="Noto Serif SC,serif">请帖</text>'
+  +'<text x="102" y="94" text-anchor="middle" font-size="13" fill="#a89e88" letter-spacing="4" font-family="Noto Serif SC,serif">换令日 · 江湖客栈</text>'
+  +(name?'<text x="102" y="122" text-anchor="middle" font-size="14" fill="#ece3d0" letter-spacing="4" font-family="Noto Serif SC,serif">'+name+'</text>':'')
+  +'</svg>';
+}
+function envelopeSVG(text){
+  return '<svg class="envelope" viewBox="0 0 320 190" role="img" aria-label="信封">'
+  +'<rect x="8" y="10" width="304" height="170" rx="8" fill="#e9dcbc" stroke="#bfa87e" stroke-width="1.5"/>'
+  +'<path d="M8 18 L160 108 L312 18" fill="none" stroke="#c9b78f" stroke-width="1.5"/>'
+  +'<path d="M8 180 L128 104 M312 180 L192 104" fill="none" stroke="#d8c69c" stroke-width="1.2"/>'
+  +'<text x="160" y="152" text-anchor="middle" font-size="30" font-weight="900" fill="#4a3a26" letter-spacing="10" font-family="Ma Shan Zheng,Noto Serif SC,serif">'+text+'</text>'
+  +'<rect x="272" y="128" width="30" height="30" rx="4" fill="#c0452f" transform="rotate(-5 287 143)"/>'
+  +'<text x="287" y="150" text-anchor="middle" font-size="16" font-weight="900" fill="#f7ead9" font-family="Noto Serif SC,serif">封</text>'
+  +'</svg>';
+}
+var PROP_SVG = {
+spoon:'<svg class="prop-svg" viewBox="0 0 200 130" role="img" aria-label="乌木勺">'
+ +'<path d="M30 78 Q34 40 78 36 Q118 33 122 62 Q125 92 84 100 Q40 107 30 78Z" fill="#2e2118" stroke="#5a4230" stroke-width="2"/>'
+ +'<path d="M44 74 Q50 52 80 49 Q106 47 108 63 Q110 82 82 87 Q52 91 44 74Z" fill="#1d140d"/>'
+ +'<path d="M118 56 Q152 44 182 30 Q190 26 188 35 Q186 44 158 58 Q136 68 122 70Z" fill="#38281b" stroke="#5a4230" stroke-width="2"/>'
+ +'<path d="M52 58 Q70 46 96 47" fill="none" stroke="rgba(236,227,208,.25)" stroke-width="3" stroke-linecap="round"/></svg>',
+fan:'<svg class="prop-svg" viewBox="0 0 200 130" role="img" aria-label="折扇">'
+ +'<g class="fan-blades">'
+ +'<path d="M100 108 L26 44 Q100 2 174 44 Z" fill="#e9dcbc" stroke="#bfa87e" stroke-width="1.5"/>'
+ +'<path d="M100 108 L48 30 M100 108 L74 18 M100 108 L100 14 M100 108 L126 18 M100 108 L152 30" stroke="#c9b78f" stroke-width="1.4"/>'
+ +'<text x="100" y="66" text-anchor="middle" font-size="21" font-weight="900" fill="#4a3a26" letter-spacing="4" font-family="Ma Shan Zheng,Noto Serif SC,serif">且听下回</text>'
+ +'</g><circle cx="100" cy="108" r="5" fill="#93301f"/>'
+ +'<path d="M100 108 q4 12 -3 18" fill="none" stroke="#c0452f" stroke-width="2.4" stroke-linecap="round"/></svg>',
+xingmu:'<svg class="prop-svg" viewBox="0 0 200 130" role="img" aria-label="醒木">'
+ +'<ellipse cx="100" cy="112" rx="66" ry="8" fill="rgba(0,0,0,.45)"/>'
+ +'<path d="M44 104 L56 58 Q100 44 144 58 L156 104 Q100 116 44 104Z" fill="#4a2f1c" stroke="#7a5133" stroke-width="2"/>'
+ +'<path d="M56 58 Q100 44 144 58 Q100 70 56 58Z" fill="#5f3d24"/>'
+ +'<path d="M62 84 Q100 74 138 84" fill="none" stroke="rgba(236,227,208,.28)" stroke-width="2.4" stroke-linecap="round"/>'
+ +'<text x="100" y="99" text-anchor="middle" font-size="15" font-weight="900" fill="#e9dcbc" letter-spacing="6" font-family="Noto Serif SC,serif">醒木</text></svg>',
+keys:'<svg class="prop-svg" viewBox="0 0 200 130" role="img" aria-label="钥匙串">'
+ +'<circle cx="100" cy="26" r="15" fill="none" stroke="#c9a45c" stroke-width="3.4"/>'
+ +'<g stroke="#c9a45c" stroke-width="3.2" fill="none" stroke-linecap="round">'
+ +'<path d="M88 38 L66 92"/><path d="M66 92 l-12 2 M68 80 l-11 1"/>'
+ +'<path d="M100 41 L100 100"/><path d="M100 100 l13 0 M100 87 l11 0"/>'
+ +'<path d="M112 38 L134 90"/><path d="M134 90 l12 3 M132 78 l11 1"/></g>'
+ +'<g fill="none" stroke="#e3c98c" stroke-width="3">'
+ +'<circle cx="88" cy="42" r="6"/><circle cx="100" cy="45" r="6"/><circle cx="112" cy="42" r="6"/></g>'
+ +'<path d="M100 41 q-3 14 2 22" fill="none" stroke="#c0452f" stroke-width="2.6" stroke-linecap="round"/></svg>',
+gourd:'<svg class="prop-svg" viewBox="0 0 200 130" role="img" aria-label="酒葫芦">'
+ +'<path d="M94 12 h12 l-2 12 h-8Z" fill="#5a4230"/>'
+ +'<path d="M100 24 Q124 24 126 46 Q127 60 116 66 Q140 74 140 98 Q140 124 100 124 Q60 124 60 98 Q60 74 84 66 Q73 60 74 46 Q76 24 100 24Z" fill="#8a5a2b" stroke="#5f3d1a" stroke-width="2"/>'
+ +'<path d="M80 66 Q100 74 120 66" fill="none" stroke="#93301f" stroke-width="4"/>'
+ +'<path d="M84 40 Q78 58 86 68 M76 88 Q74 106 88 114" fill="none" stroke="rgba(247,234,217,.4)" stroke-width="3.4" stroke-linecap="round"/>'
+ +'<text x="100" y="104" text-anchor="middle" font-size="19" font-weight="900" fill="#f0e0bd" font-family="Ma Shan Zheng,Noto Serif SC,serif">酒</text></svg>',
+lamp:'<svg class="prop-svg" viewBox="0 0 200 130" role="img" aria-label="油灯">'
+ +'<circle class="lamp-glow" cx="100" cy="46" r="42" fill="rgba(232,170,60,.22)"/>'
+ +'<circle class="lamp-glow" cx="100" cy="46" r="24" fill="rgba(232,170,60,.3)"/>'
+ +'<path class="lamp-glow" d="M100 22 Q112 40 104 54 Q100 60 96 54 Q88 40 100 22Z" fill="#f2b04a"/>'
+ +'<path class="lamp-glow" d="M100 36 Q106 46 102 53 Q100 56 98 53 Q94 46 100 36Z" fill="#fbe3ae"/>'
+ +'<path d="M97 58 h6 l-1 8 h-4Z" fill="#3a2f22"/>'
+ +'<path d="M52 84 Q100 66 148 84 Q142 106 100 108 Q58 106 52 84Z" fill="#313844" stroke="#565f70" stroke-width="2"/>'
+ +'<ellipse cx="100" cy="84" rx="48" ry="7" fill="#1b1f27"/>'
+ +'<path d="M86 108 h28 l4 10 H82Z" fill="#262b34" stroke="#454e5e" stroke-width="1.6"/>'
+ +'<path d="M148 86 q20 -4 18 8 q-2 10 -20 6" fill="none" stroke="#565f70" stroke-width="3"/></svg>',
+badge:'<svg class="prop-svg" viewBox="0 0 200 130" role="img" aria-label="铜牌">'
+ +'<path d="M100 6 L118 34 M100 6 L82 34" stroke="#93301f" stroke-width="3" stroke-linecap="round"/>'
+ +'<rect x="62" y="34" width="76" height="86" rx="10" fill="#8a6a34" stroke="#c9a45c" stroke-width="2"/>'
+ +'<rect x="70" y="42" width="60" height="70" rx="7" fill="none" stroke="rgba(247,234,217,.45)" stroke-width="1.4"/>'
+ +'<text x="100" y="88" text-anchor="middle" font-size="38" font-weight="900" fill="#f0e0bd" font-family="Noto Serif SC,serif">捕</text>'
+ +'<circle cx="100" cy="34" r="4.5" fill="#5f4a20"/></svg>',
+nightpatrol:'<svg class="prop-svg" viewBox="0 0 200 130" role="img" aria-label="夜巡牌">'
+ +'<path d="M100 4 L116 28 M100 4 L84 28" stroke="#93301f" stroke-width="3" stroke-linecap="round"/>'
+ +'<rect x="68" y="28" width="64" height="94" rx="9" fill="#262b34" stroke="#565f70" stroke-width="2"/>'
+ +'<rect x="75" y="35" width="50" height="80" rx="6" fill="none" stroke="rgba(201,164,92,.45)" stroke-width="1.4"/>'
+ +'<text x="100" y="72" text-anchor="middle" font-size="30" font-weight="900" fill="#ece3d0" font-family="Noto Serif SC,serif">夜</text>'
+ +'<text x="100" y="104" text-anchor="middle" font-size="30" font-weight="900" fill="#ece3d0" font-family="Noto Serif SC,serif">巡</text>'
+ +'<circle cx="100" cy="28" r="4.5" fill="#454e5e"/></svg>',
+booklet:'<svg class="prop-svg" viewBox="0 0 200 130" role="img" aria-label="翻角册子">'
+ +'<ellipse cx="100" cy="116" rx="58" ry="7" fill="rgba(0,0,0,.45)"/>'
+ +'<g transform="rotate(-4 100 65)">'
+ +'<rect x="58" y="14" width="86" height="102" rx="4" fill="#e9dcbc" stroke="#bfa87e" stroke-width="1.6"/>'
+ +'<path d="M58 14 h12 v102 H58Z" fill="#3d5a52"/>'
+ +'<path d="M64 14 v102" stroke="rgba(236,227,208,.5)" stroke-width="1.4" stroke-dasharray="5 5"/>'
+ +'<path d="M86 34 v62 M102 34 v62 M118 34 v48" stroke="#c9b78f" stroke-width="1.3"/>'
+ +'<text x="126" y="52" text-anchor="middle" font-size="13" fill="#4a3a26" letter-spacing="3" font-family="Ma Shan Zheng,Noto Serif SC,serif" writing-mode="tb">记事</text>'
+ +'<path d="M144 92 L124 116 h20Z" fill="#d8c69c" stroke="#bfa87e" stroke-width="1.4"/>'
+ +'<path d="M144 92 L124 116" stroke="#a98d5f" stroke-width="1.4"/>'
+ +'</g></svg>',
+coins:'<svg class="prop-svg" viewBox="0 0 200 130" role="img" aria-label="茶钱铜钱">'
+ +'<ellipse cx="100" cy="112" rx="62" ry="8" fill="rgba(0,0,0,.45)"/>'
+ +'<path d="M52 34 Q100 8 148 34" fill="none" stroke="#93301f" stroke-width="2.6" stroke-linecap="round"/>'
+ +'<g fill="#9a783c" stroke="#c9a45c" stroke-width="2">'
+ +'<circle cx="66" cy="78" r="30"/><circle cx="104" cy="64" r="32"/><circle cx="138" cy="84" r="27"/></g>'
+ +'<g fill="none" stroke="rgba(240,224,189,.55)" stroke-width="1.4">'
+ +'<circle cx="66" cy="78" r="23"/><circle cx="104" cy="64" r="25"/><circle cx="138" cy="84" r="20"/></g>'
+ +'<g fill="#1a1d24" stroke="#6e5526" stroke-width="1.6">'
+ +'<rect x="58" y="70" width="16" height="16"/><rect x="95" y="55" width="18" height="18"/><rect x="130" y="76" width="15" height="15"/></g>'
+ +'<path d="M46 62 Q52 52 62 50 M86 44 Q94 36 104 35" fill="none" stroke="rgba(247,234,217,.45)" stroke-width="3" stroke-linecap="round"/></svg>',
+dao:'<svg class="prop-svg" viewBox="0 0 200 130" role="img" aria-label="长刀">'
+ +'<path d="M22 102 L128 40 Q168 18 186 20 Q180 38 142 58 L48 112 Q30 118 22 102Z" fill="#c8ccd2" stroke="#8a9099" stroke-width="1.8"/>'
+ +'<path d="M34 100 L132 48 Q158 32 176 26" fill="none" stroke="rgba(255,255,255,.65)" stroke-width="2.4" stroke-linecap="round"/>'
+ +'<rect x="30" y="92" width="14" height="26" rx="3" fill="#8a6a34" stroke="#c9a45c" stroke-width="1.6" transform="rotate(32 37 105)"/>'
+ +'<path d="M36 104 L8 122 Q2 126 6 118 L24 94Z" fill="#2e2118" stroke="#5a4230" stroke-width="1.8"/>'
+ +'<path d="M28 102 l-8 6 M22 108 l-7 5" stroke="#c9a45c" stroke-width="1.6" stroke-linecap="round"/>'
+ +'<circle cx="10" cy="120" r="4" fill="none" stroke="#93301f" stroke-width="2.2"/>'
+ +'<path d="M10 124 q-3 6 1 10" fill="none" stroke="#c0452f" stroke-width="2.2" stroke-linecap="round"/></svg>',
+chopsticks:'<svg class="prop-svg" viewBox="0 0 200 130" role="img" aria-label="银筷">'
+ +'<ellipse cx="100" cy="112" rx="64" ry="8" fill="rgba(0,0,0,.45)"/>'
+ +'<path d="M28 104 L158 26 Q166 21 168 28 Q169 34 160 39 L40 112 Q30 114 28 104Z" fill="#c8ccd2" stroke="#8a9099" stroke-width="1.8"/>'
+ +'<path d="M42 116 L172 44 Q180 39 182 46 Q183 52 174 57 L54 122 Q44 124 42 116Z" fill="#aeb4bc" stroke="#7d838d" stroke-width="1.8"/>'
+ +'<path d="M44 100 L152 34 M58 112 L166 52" stroke="rgba(255,255,255,.75)" stroke-width="2.4" stroke-linecap="round"/>'
+ +'<rect x="118" y="52" width="34" height="9" rx="3" fill="#8a6a34" stroke="#c9a45c" transform="rotate(-29 135 56)"/>'
+ +'<rect x="132" y="70" width="34" height="9" rx="3" fill="#8a6a34" stroke="#c9a45c" transform="rotate(-29 149 74)"/></svg>',
+tastecard:'<svg class="prop-svg" viewBox="0 0 200 130" role="img" aria-label="试菜牌">'
+ +'<path d="M100 4 L116 30 M100 4 L84 30" stroke="#93301f" stroke-width="3" stroke-linecap="round"/>'
+ +'<rect x="64" y="30" width="72" height="92" rx="9" fill="#4a3420" stroke="#7a5133" stroke-width="2"/>'
+ +'<rect x="72" y="38" width="56" height="76" rx="6" fill="none" stroke="rgba(201,164,92,.55)" stroke-width="1.4"/>'
+ +'<text x="100" y="74" text-anchor="middle" font-size="29" font-weight="900" fill="#ece3d0" font-family="Noto Serif SC,serif">试</text>'
+ +'<text x="100" y="106" text-anchor="middle" font-size="29" font-weight="900" fill="#ece3d0" font-family="Noto Serif SC,serif">菜</text>'
+ +'<circle cx="100" cy="30" r="4.5" fill="#c9a45c"/></svg>',
+huaben:'<svg class="prop-svg" viewBox="0 0 200 130" role="img" aria-label="话本">'
+ +'<ellipse cx="100" cy="118" rx="56" ry="7" fill="rgba(0,0,0,.45)"/>'
+ +'<g transform="rotate(3 100 65)"><rect x="60" y="12" width="82" height="104" rx="4" fill="#e9dcbc" stroke="#bfa87e" stroke-width="1.6"/>'
+ +'<path d="M60 12 h13 v104 H60Z" fill="#5a3b4a"/><path d="M66 12 v104" stroke="rgba(236,227,208,.5)" stroke-width="1.4" stroke-dasharray="5 5"/>'
+ +'<rect x="88" y="28" width="38" height="66" fill="none" stroke="#a98d5f" stroke-width="1.4"/>'
+ +'<text x="107" y="56" text-anchor="middle" font-size="20" font-weight="900" fill="#4a3a26" font-family="Ma Shan Zheng,Noto Serif SC,serif">话</text>'
+ +'<text x="107" y="82" text-anchor="middle" font-size="20" font-weight="900" fill="#4a3a26" font-family="Ma Shan Zheng,Noto Serif SC,serif">本</text>'
+ +'<path d="M86 104 h42" stroke="#c9b78f" stroke-width="1.4"/></g></svg>',
+teacup:'<svg class="prop-svg" viewBox="0 0 200 130" role="img" aria-label="茶盏">'
+ +'<g stroke="rgba(236,227,208,.6)" stroke-width="2.6" fill="none" stroke-linecap="round"><path d="M84 34 q-6 -10 0 -18"/><path d="M104 32 q-6 -10 0 -18"/></g>'
+ +'<ellipse cx="100" cy="112" rx="58" ry="9" fill="#262b34" stroke="#454e5e" stroke-width="1.8"/>'
+ +'<path d="M58 52 h84 q-3 42 -42 44 q-39 -2 -42 -44Z" fill="#e9dcbc" stroke="#bfa87e" stroke-width="2"/>'
+ +'<ellipse cx="100" cy="52" rx="42" ry="8" fill="#7a8a4a"/><ellipse cx="100" cy="50" rx="34" ry="5.5" fill="#93a75c"/>'
+ +'<path d="M68 66 q4 18 20 24" fill="none" stroke="rgba(74,58,38,.35)" stroke-width="3" stroke-linecap="round"/>'
+ +'<text x="100" y="84" text-anchor="middle" font-size="17" font-weight="900" fill="#4a3a26" font-family="Ma Shan Zheng,Noto Serif SC,serif">茶</text></svg>',
+cellarkey:'<svg class="prop-svg" viewBox="0 0 200 130" role="img" aria-label="酒窖钥匙">'
+ +'<path d="M56 18 q-14 22 -4 40" fill="none" stroke="#93301f" stroke-width="3" stroke-linecap="round"/>'
+ +'<circle cx="62" cy="58" r="24" fill="none" stroke="#c9a45c" stroke-width="7"/>'
+ +'<circle cx="62" cy="58" r="12" fill="none" stroke="#8a6a34" stroke-width="2"/>'
+ +'<path d="M82 70 L156 104" stroke="#c9a45c" stroke-width="9" stroke-linecap="round"/>'
+ +'<path d="M132 93 l4 18 M148 100 l5 16" stroke="#c9a45c" stroke-width="8" stroke-linecap="round"/>'
+ +'<path d="M48 44 q8 -8 18 -6" fill="none" stroke="rgba(247,234,217,.55)" stroke-width="3.4" stroke-linecap="round"/></svg>',
+ledger:'<svg class="prop-svg" viewBox="0 0 200 130" role="img" aria-label="酒窖账本">'
+ +'<ellipse cx="100" cy="118" rx="58" ry="7" fill="rgba(0,0,0,.45)"/>'
+ +'<g transform="rotate(-3 100 65)"><rect x="58" y="12" width="86" height="104" rx="4" fill="#e9dcbc" stroke="#bfa87e" stroke-width="1.6"/>'
+ +'<path d="M58 12 h13 v104 H58Z" fill="#313844"/><path d="M64 12 v104" stroke="rgba(236,227,208,.5)" stroke-width="1.4" stroke-dasharray="5 5"/>'
+ +'<path d="M88 32 v64 M104 32 v64 M120 32 v64" stroke="#c9b78f" stroke-width="1.3"/>'
+ +'<text x="130" y="58" text-anchor="middle" font-size="19" font-weight="900" fill="#4a3a26" font-family="Noto Serif SC,serif">账</text>'
+ +'<path d="M84 104 h48" stroke="#a98d5f" stroke-width="1.4"/></g>'
+ +'<path d="M150 96 l22 -34 q6 8 2 18 l-16 24Z" fill="#2e2118"/><path d="M172 62 q4 -10 12 -12 q-2 10 -8 16Z" fill="#ece3d0"/></svg>',
+dipper:'<svg class="prop-svg" viewBox="0 0 200 130" role="img" aria-label="酒提子">'
+ +'<path d="M64 96 L150 18" stroke="#8a6a34" stroke-width="7" stroke-linecap="round"/>'
+ +'<path d="M140 28 l18 -14" stroke="#c9a45c" stroke-width="4" stroke-linecap="round"/>'
+ +'<path d="M34 78 h62 l-6 40 q-25 8 -50 0Z" fill="#6e543a" stroke="#4a3420" stroke-width="2"/>'
+ +'<ellipse cx="65" cy="78" rx="31" ry="7" fill="#3a2a18"/><ellipse cx="65" cy="77" rx="24" ry="4.5" fill="#8a5a2b"/>'
+ +'<path d="M38 94 h54 M42 108 h46" stroke="rgba(236,227,208,.3)" stroke-width="2.6"/>'
+ +'<path d="M96 66 q10 12 4 24" fill="none" stroke="rgba(236,227,208,.55)" stroke-width="2.6" stroke-linecap="round"/></svg>',
+tray:'<svg class="prop-svg" viewBox="0 0 200 130" role="img" aria-label="托盘">'
+ +'<path d="M62 62 h34 q-2 20 -17 21 q-15 -1 -17 -21Z" fill="#e9dcbc" stroke="#bfa87e" stroke-width="1.8"/><ellipse cx="79" cy="62" rx="17" ry="4" fill="#93a75c"/>'
+ +'<path d="M108 56 h36 q-2 24 -18 25 q-16 -1 -18 -25Z" fill="#d8c69c" stroke="#bfa87e" stroke-width="1.8"/><ellipse cx="126" cy="56" rx="18" ry="4.5" fill="#8a5a2b"/>'
+ +'<path d="M18 92 h164 l-14 20 H32Z" fill="#4a3420" stroke="#7a5133" stroke-width="2"/>'
+ +'<path d="M18 92 h164" stroke="#c9a45c" stroke-width="2.4"/><path d="M44 112 v8 M156 112 v8" stroke="#382613" stroke-width="5" stroke-linecap="round"/>'
+ +'<g stroke="rgba(236,227,208,.55)" stroke-width="2.4" fill="none" stroke-linecap="round"><path d="M74 48 q-5 -8 0 -15"/><path d="M122 42 q-5 -8 0 -15"/></g></svg>',
+towel:'<svg class="prop-svg" viewBox="0 0 200 130" role="img" aria-label="布巾">'
+ +'<ellipse cx="100" cy="116" rx="58" ry="7" fill="rgba(0,0,0,.45)"/>'
+ +'<path d="M46 34 Q100 20 154 34 L146 104 Q100 118 54 104Z" fill="#d8cdb2" stroke="#a99a76" stroke-width="2"/>'
+ +'<path d="M46 34 Q100 52 154 34 L150 58 Q100 74 50 58Z" fill="#c4b692"/>'
+ +'<path d="M58 76 Q100 88 142 76 M60 92 Q100 103 140 92" fill="none" stroke="#3d5a52" stroke-width="3"/>'
+ +'<path d="M70 44 q-4 30 2 58 M130 44 q4 30 -2 58" fill="none" stroke="rgba(74,58,38,.3)" stroke-width="2.6"/></svg>',
+winebowl:'<svg class="prop-svg" viewBox="0 0 200 130" role="img" aria-label="酒碗">'
+ +'<ellipse cx="100" cy="114" rx="52" ry="8" fill="rgba(0,0,0,.45)"/>'
+ +'<path d="M42 48 h116 q-6 52 -58 54 q-52 -2 -58 -54Z" fill="#e9dcbc" stroke="#bfa87e" stroke-width="2"/>'
+ +'<ellipse cx="100" cy="48" rx="58" ry="10" fill="#7a3b26"/><ellipse cx="100" cy="46" rx="48" ry="7" fill="#9a4a2e"/>'
+ +'<path d="M58 66 q6 24 28 30" fill="none" stroke="rgba(74,58,38,.32)" stroke-width="3.4" stroke-linecap="round"/>'
+ +'<path d="M78 102 h44 l4 10 H74Z" fill="#d8c69c" stroke="#bfa87e" stroke-width="1.6"/>'
+ +'<text x="100" y="84" text-anchor="middle" font-size="18" font-weight="900" fill="#93301f" font-family="Ma Shan Zheng,Noto Serif SC,serif">酒</text></svg>',
+sealedjar:'<svg class="prop-svg" viewBox="0 0 200 130" role="img" aria-label="封坛">'
+ +'<ellipse cx="100" cy="120" rx="50" ry="7" fill="rgba(0,0,0,.45)"/>'
+ +'<path d="M64 52 Q48 78 58 102 Q68 122 100 122 Q132 122 142 102 Q152 78 136 52 Q118 62 100 62 Q82 62 64 52Z" fill="#5a4630" stroke="#7a5f3e" stroke-width="2"/>'
+ +'<path d="M66 52 Q100 36 134 52 L128 66 Q100 56 72 66Z" fill="#8a7a5c" stroke="#6e5f44" stroke-width="1.8"/>'
+ +'<rect x="88" y="34" width="24" height="52" rx="3" fill="#c0452f" transform="rotate(-3 100 60)"/>'
+ +'<text x="100" y="66" text-anchor="middle" font-size="19" font-weight="900" fill="#f7ead9" font-family="Noto Serif SC,serif">封</text>'
+ +'<path d="M70 84 Q100 94 130 84" fill="none" stroke="rgba(236,227,208,.22)" stroke-width="3"/></svg>',
+winecontract:'<svg class="prop-svg" viewBox="0 0 200 130" role="img" aria-label="酒契">'
+ +'<g transform="rotate(-2 100 65)"><rect x="52" y="14" width="96" height="104" rx="4" fill="#f0e6cf" stroke="#bfa87e" stroke-width="1.8"/>'
+ +'<text x="100" y="42" text-anchor="middle" font-size="20" font-weight="900" fill="#4a3a26" letter-spacing="6" font-family="Ma Shan Zheng,Noto Serif SC,serif">酒契</text>'
+ +'<path d="M66 58 h68 M66 72 h68 M66 86 h44" stroke="#c9b78f" stroke-width="2"/>'
+ +'<rect x="112" y="88" width="26" height="26" rx="4" fill="#c0452f" transform="rotate(-6 125 101)"/>'
+ +'<text x="125" y="107" text-anchor="middle" font-size="15" font-weight="900" fill="#f7ead9" font-family="Noto Serif SC,serif">契</text></g></svg>',
+lampscissors:'<svg class="prop-svg" viewBox="0 0 200 130" role="img" aria-label="灯剪">'
+ +'<path d="M66 96 L142 30 Q152 22 154 32 Q155 42 144 50 L82 108Z" fill="#c8ccd2" stroke="#8a9099" stroke-width="1.8"/>'
+ +'<path d="M66 40 L142 102 Q152 110 150 118 Q147 126 136 120 L80 82Z" fill="#aeb4bc" stroke="#7d838d" stroke-width="1.8"/>'
+ +'<circle cx="96" cy="72" r="5" fill="#8a6a34" stroke="#c9a45c" stroke-width="1.6"/>'
+ +'<circle cx="52" cy="104" r="15" fill="none" stroke="#8a6a34" stroke-width="5"/>'
+ +'<circle cx="52" cy="36" r="15" fill="none" stroke="#8a6a34" stroke-width="5"/>'
+ +'<path d="M62 92 L84 78 M62 46 L84 62" stroke="#8a6a34" stroke-width="6" stroke-linecap="round"/></svg>',
+shadowbox:'<svg class="prop-svg" viewBox="0 0 200 130" role="img" aria-label="留影匣">'
+ +'<ellipse cx="100" cy="116" rx="58" ry="8" fill="rgba(0,0,0,.45)"/>'
+ +'<rect x="48" y="34" width="104" height="76" rx="8" fill="#3d2b18" stroke="#6e4f2e" stroke-width="2"/>'
+ +'<path d="M48 52 h104" stroke="#2c1e0f" stroke-width="2"/>'
+ +'<rect x="58" y="44" width="84" height="56" rx="6" fill="none" stroke="rgba(201,164,92,.5)" stroke-width="1.4"/>'
+ +'<circle cx="100" cy="72" r="21" fill="#14171d" stroke="#c9a45c" stroke-width="2.4"/>'
+ +'<circle cx="100" cy="72" r="12" fill="#232833" stroke="#454e5e" stroke-width="1.6"/>'
+ +'<circle cx="94" cy="66" r="4" fill="rgba(236,227,208,.65)"/>'
+ +'<rect x="86" y="22" width="28" height="12" rx="4" fill="#262b34" stroke="#454e5e"/>'
+ +'<text x="100" y="126" text-anchor="middle" font-size="13" font-weight="900" fill="#a89e88" letter-spacing="5" font-family="Noto Serif SC,serif">留影匣</text></svg>',
+firestarter:'<svg class="prop-svg" viewBox="0 0 200 130" role="img" aria-label="火折子">'
+ +'<circle cx="146" cy="34" r="24" fill="rgba(232,170,60,.2)"/>'
+ +'<path d="M146 14 Q158 30 151 44 Q146 50 141 44 Q134 30 146 14Z" fill="#f2b04a"/>'
+ +'<path d="M146 28 Q152 38 148 44 Q146 47 144 44 Q140 38 146 28Z" fill="#fbe3ae"/>'
+ +'<path d="M52 108 L128 48" stroke="#8a6a34" stroke-width="15" stroke-linecap="round"/>'
+ +'<path d="M52 108 L128 48" stroke="#a98d5f" stroke-width="5" stroke-linecap="round"/>'
+ +'<path d="M76 90 l8 8 M96 74 l8 8 M116 58 l8 8" stroke="#6e5526" stroke-width="3"/>'
+ +'<rect x="34" y="100" width="30" height="16" rx="5" fill="#4a3420" stroke="#7a5133" transform="rotate(-38 49 108)"/>'
+ +'<path d="M128 48 l14 -10" stroke="#3a2f22" stroke-width="6" stroke-linecap="round"/></svg>',
+escortflag:'<svg class="prop-svg" viewBox="0 0 200 130" role="img" aria-label="镖旗">'
+ +'<path d="M52 8 v114" stroke="#4a3420" stroke-width="6" stroke-linecap="round"/>'
+ +'<circle cx="52" cy="8" r="6" fill="#c9a45c"/>'
+ +'<path d="M52 18 L158 34 L128 56 L158 80 L52 92Z" fill="#93301f" stroke="#c0452f" stroke-width="2"/>'
+ +'<path d="M52 18 L158 34 L128 56 L158 80 L52 92" fill="none" stroke="rgba(247,234,217,.4)" stroke-width="1.6"/>'
+ +'<text x="92" y="62" text-anchor="middle" font-size="25" font-weight="900" fill="#f7ead9" letter-spacing="4" font-family="Ma Shan Zheng,Noto Serif SC,serif">长风</text>'
+ +'<path d="M52 104 q-8 8 -2 16" fill="none" stroke="#c0452f" stroke-width="2.6" stroke-linecap="round"/></svg>',
+escortslip:'<svg class="prop-svg" viewBox="0 0 200 130" role="img" aria-label="镖单">'
+ +'<g transform="rotate(2 100 65)"><rect x="54" y="12" width="92" height="106" rx="4" fill="#f0e6cf" stroke="#bfa87e" stroke-width="1.8"/>'
+ +'<text x="100" y="40" text-anchor="middle" font-size="20" font-weight="900" fill="#4a3a26" letter-spacing="6" font-family="Noto Serif SC,serif">镖单</text>'
+ +'<path d="M68 56 h64 M68 70 h64 M68 84 h40" stroke="#c9b78f" stroke-width="2"/>'
+ +'<rect x="110" y="86" width="26" height="26" rx="4" fill="#93301f" transform="rotate(-6 123 99)"/>'
+ +'<text x="123" y="105" text-anchor="middle" font-size="15" font-weight="900" fill="#f7ead9" font-family="Noto Serif SC,serif">镖</text></g></svg>',
+jar:'<svg class="prop-svg" viewBox="0 0 200 130" role="img" aria-label="青布酒坛">'
+ +'<g class="jar-aroma" stroke="rgba(236,227,208,.65)" stroke-width="2.6" fill="none" stroke-linecap="round">'
+ +'<path d="M84 30 q-6 -10 0 -18"/><path d="M102 28 q-6 -10 0 -18"/><path d="M118 30 q-6 -10 0 -18"/></g>'
+ +'<ellipse cx="100" cy="42" rx="30" ry="8" fill="#241a12"/>'
+ +'<path d="M62 52 Q46 78 56 102 Q66 124 100 124 Q134 124 144 102 Q154 78 138 52 Q120 62 100 62 Q80 62 62 52Z" fill="#4c3a28" stroke="#6e543a" stroke-width="2"/>'
+ +'<path d="M66 70 Q100 82 134 70" fill="none" stroke="rgba(236,227,208,.18)" stroke-width="3"/>'
+ +'<g class="jar-cloth"><path d="M64 50 Q100 34 136 50 L130 64 Q100 54 70 64Z" fill="#3d5a52" stroke="#2c423c" stroke-width="1.6"/>'
+ +'<path d="M70 58 Q100 48 130 58" fill="none" stroke="#93301f" stroke-width="3.4"/></g>'
+ +'<text x="100" y="106" text-anchor="middle" font-size="17" font-weight="900" fill="#e9dcbc" letter-spacing="4" font-family="Ma Shan Zheng,Noto Serif SC,serif">酒</text></svg>',
+box:'<svg class="box-wrap" viewBox="0 0 340 190" role="img" aria-label="镖箱">'
+ +'<g class="box-inside"><rect x="46" y="58" width="248" height="52" rx="6" fill="#14171d"/>'
+ +'<rect x="118" y="66" width="104" height="40" rx="8" fill="#262b34" stroke="#454e5e" stroke-width="1.6"/>'
+ +'<rect x="146" y="74" width="48" height="24" rx="5" fill="#0c0e12" stroke="#3a4250"/></g>'
+ +'<g class="box-lid"><rect x="36" y="52" width="268" height="34" rx="7" fill="#4a3420" stroke="#6e4f2e" stroke-width="2"/>'
+ +'<path d="M36 69 h268" stroke="#382613" stroke-width="2"/></g>'
+ +'<rect x="36" y="86" width="268" height="84" rx="7" fill="#3d2b18" stroke="#6e4f2e" stroke-width="2"/>'
+ +'<path d="M36 114 h268 M36 142 h268" stroke="#2c1e0f" stroke-width="2"/>'
+ +'<rect x="52" y="86" width="14" height="84" fill="#313844"/><rect x="274" y="86" width="14" height="84" fill="#313844"/>'
+ +'<g class="rope" stroke="#a98d5f" stroke-width="4" fill="none">'
+ +'<path d="M96 52 v118 M244 52 v118"/><path d="M96 52 q74 -16 148 0"/></g>'
+ +'<g class="rope"><rect x="146" y="96" width="48" height="66" rx="3" fill="#e9dcbc" stroke="#bfa87e"/>'
+ +'<text x="170" y="140" text-anchor="middle" font-size="17" font-weight="900" fill="#93301f" letter-spacing="2" font-family="Noto Serif SC,serif" writing-mode="tb">长风镖行</text></g>'
+ +'</svg>'
+};
+/* ============ 卡片 ============ */
+function card(tag,title,intro,stageHTML,act){
+  return '<section class="card rise"><p class="tag">'+tag+'</p><h3>'+title+'</h3>'
+    +'<p class="intro">'+intro+'</p>'
+    +(stageHTML?'<div class="stage">'+stageHTML+'</div>':'')
+    +(act?'<p class="act">'+act+'</p>':'')+'</section>';
+}
+function tieCard(name){
+  return card("入席凭证","玄铁请帖",
+    "老掌柜离店前亲手交到你手里的玄铁请帖，沉甸甸的。换令日，凭此入席。",
+    '<div>'+tieSVG(name)+'<div class="tie-meta"><span>持帖人 <b>'+name+'</b></span></div></div>');
+}
+var PERSONAL = {
+  spoon:function(){return card("随身道具","乌木勺","沈惊鸿试菜的乌木勺，尝一口便知火候。勺在手里，菜的好坏一句话定。",PROP_SVG.spoon);},
+  menu:function(){return card("随身道具","今晚的菜牌","换令日席面的菜牌，沈惊鸿一笔一笔定的。菜还没上齐，狮子头最后上楼。",
+    '<div class="menu-list"><h4>江湖客栈</h4><div class="m-sub">换 令 日 · 席 面</div><ul>'
+    +'<li>清炖狮子头<i></i><span>压轴</span></li>'
+    +'<li>葱姜河鲜<i></i><span>现做</span></li>'
+    +'<li>老卤拼盘<i></i><span>下酒</span></li>'
+    +'<li>时蔬小炒<i></i><span>趁热</span></li>'
+    +'<li>一盅热汤<i></i><span>收尾</span></li></ul></div>');},
+  fan:function(){return card("随身道具","折扇","江砚白说书的折扇。扇面一开，故事就开场；合上，便是卖关子。",
+    '<div class="tappable fan-closed" data-act="fan">'+PROP_SVG.fan+'</div>','轻点开扇 / 合扇');},
+  xingmu:function(){return card("随身道具","醒木","说书人的醒木，拍下便是开讲。江砚白这块是自己削的，照样拍得响。",
+    '<div class="tappable" data-act="xingmu">'+PROP_SVG.xingmu+'</div>','轻点拍一记');},
+  jar:function(){return card("随身道具","青布酒坛","坛口扎着青布的酒坛。陆沉舟管着酒窖，哪坛埋了几年、哪坛封泥裂过缝，闭着眼都摸得清。",
+    '<div class="tappable" data-act="jar" id="jarBox">'+PROP_SVG.jar+'</div>','<span id="jarHint">坛口封得严严实实</span>');},
+  keys:function(){return card("随身道具","钥匙串","白鹤鸣腰间的钥匙串，客栈的门他都熟。走起路来，一串轻响。",
+    '<div class="tappable" data-act="keys">'+PROP_SVG.keys+'</div>','轻点晃一晃');},
+  gourd:function(){return card("随身道具","酒葫芦","萧无醉随身的酒葫芦，走到哪带到哪。自封酒仙，葫芦里还剩多少，他自己最清楚。",
+    '<div class="tappable" data-act="gourd">'+PROP_SVG.gourd+'</div>','轻点晃一晃，听个响');},
+  lamp:function(){return card("随身道具","油灯","时照掌的油灯。店里四盏先亮，客灯空着，等客人自己点；檐下留客灯，已经点着了。",
+    '<div class="tappable" data-act="lamp" id="lampBox">'+PROP_SVG.lamp+'</div>','轻点点亮 / 熄灭');},
+  box:function(){return card("随身道具","镖箱","长风镖行的长条镖箱，麻绳封条俱全，顾长风一路不离身。箱里装的什么，他自己也不知道。",
+    '<div style="width:100%;text-align:center"><div class="tappable" data-act="box" id="boxBox">'+PROP_SVG.box+'</div><div id="boxInside"></div></div>',
+    '<span id="boxHint">绳结没动过，封条完好</span>');},
+  badge:function(){return card("随身道具","铜牌","六扇门的铜牌，燕七的身份凭证。牌面一个“捕”字，走到哪，亮到哪。",
+    '<div class="tappable" data-act="keys">'+PROP_SVG.badge+'</div>','轻点晃一晃');},
+  nightpatrol:function(){return card("随身道具","夜巡牌","夜里巡街的牌子。更深人静时挂在腰间，这条街归燕七守，牌到之处，夜路有人看着。",
+    '<div class="tappable" data-act="keys">'+PROP_SVG.nightpatrol+'</div>','轻点晃一晃');},
+  booklet:function(){return card("随身道具","翻角册子","燕七随身的小册子，边角翻得发毛。记人、记事、记时辰，字不大，记得密。",
+    '<div class="tappable" data-act="xingmu">'+PROP_SVG.booklet+'</div>','轻点拍一拍');},
+  coins:function(){return card("随身道具","茶钱铜钱","几枚铜钱，燕七用来付茶钱的。巡街累了在街口喝碗茶，钱搁在桌上，不多不少。",
+    '<div class="tappable" data-act="gourd">'+PROP_SVG.coins+'</div>','轻点晃一晃，听个响');},
+  dao:function(){return card("随身道具","长刀","燕七的长刀，刀鞘磨得发旧。轻易不出鞘，握在手里，街面上的人便安分几分。",
+    '<div class="tappable" data-act="keys">'+PROP_SVG.dao+'</div>','轻点晃一晃');},
+  chopsticks:function(){return card("随身道具","银筷","沈惊鸿试菜的银筷，筷头细，夹得稳。菜上桌前先过他这一关，筷子落下，话也就落下了。",
+    '<div class="tappable" data-act="keys">'+PROP_SVG.chopsticks+'</div>','轻点晃一晃');},
+  tastecard:function(){return card("随身道具","试菜牌","后厨门口挂的试菜牌，沈惊鸿到了，牌子才翻过来。牌在，灶上的人就知道，今晚这桌菜有人把关。",
+    '<div class="tappable" data-act="keys">'+PROP_SVG.tastecard+'</div>','轻点晃一晃');},
+  huaben:function(){return card("随身道具","话本","江砚白的话本，边角卷了，字却记得密。说到哪一回、停在哪一句，他心里都有数。",
+    '<div class="tappable" data-act="xingmu">'+PROP_SVG.huaben+'</div>','轻点拍一拍');},
+  teacup:function(){return card("随身道具","茶盏","茶楼里江砚白惯用的茶盏，讲一段，润一口。茶凉了，故事也该收一收了。",
+    '<div class="tappable" data-act="gourd">'+PROP_SVG.teacup+'</div>','轻点晃一晃');},
+  cellarkey:function(){return card("随身道具","酒窖钥匙","酒窖的大钥匙，陆沉舟亲自收着。窖门一开，凉气混着酒香，先一步迎人。",
+    '<div class="tappable" data-act="keys">'+PROP_SVG.cellarkey+'</div>','轻点晃一晃');},
+  ledger:function(){return card("随身道具","酒窖账本","哪坛酒哪年封的、哪坛开过，陆沉舟都记在这本账上。字迹工整，一笔不乱。",
+    '<div class="tappable" data-act="xingmu">'+PROP_SVG.ledger+'</div>','轻点拍一拍');},
+  dipper:function(){return card("随身道具","酒提子","打酒的提子，竹柄磨得发亮。陆沉舟手稳，提起来一滴不洒，倒下去分毫不差。",
+    '<div class="tappable" data-act="gourd">'+PROP_SVG.dipper+'</div>','轻点晃一晃，听个响');},
+  tray:function(){return card("随身道具","托盘","白鹤鸣端菜的托盘，盘面擦得锃亮。菜再多，他托着走过堂口，汤面都不晃。",
+    '<div class="tappable" data-act="gourd">'+PROP_SVG.tray+'</div>','轻点晃一晃');},
+  towel:function(){return card("随身道具","布巾","白鹤鸣搭在肩上的布巾，擦桌、垫手、掸灰，一条够用。忙起来，布巾比嘴还快。",
+    '<div class="tappable" data-act="keys">'+PROP_SVG.towel+'</div>','轻点晃一晃');},
+  baiMenu:function(){return card("随身道具","菜牌","白鹤鸣手里的菜牌，上菜的次序他门儿清。哪道先上、哪道压轴，照着牌子走，不出错。",
+    '<div class="menu-list"><h4>江湖客栈</h4><div class="m-sub">换 令 日 · 席 面</div><ul>'
+    +'<li>清炖狮子头<i></i><span>压轴</span></li>'
+    +'<li>葱姜河鲜<i></i><span>现做</span></li>'
+    +'<li>老卤拼盘<i></i><span>下酒</span></li>'
+    +'<li>时蔬小炒<i></i><span>趁热</span></li>'
+    +'<li>一盅热汤<i></i><span>收尾</span></li></ul></div>');},
+  winebowl:function(){return card("随身道具","酒碗","萧无醉喝酒不用杯，用碗。碗口宽，酒面平，端起来先看一眼，再一饮而尽。",
+    '<div class="tappable" data-act="gourd">'+PROP_SVG.winebowl+'</div>','轻点晃一晃');},
+  sealedjar:function(){return card("随身道具","封坛","封泥未动的酒坛，坛口贴着封条。萧无醉路过总要多看两眼，嘴上不说，心里惦记。",
+    '<div class="tappable" data-act="gourd">'+PROP_SVG.sealedjar+'</div>','轻点晃一晃，听个响');},
+  winecontract:function(){return card("随身道具","酒契","一张酒契，写的是酒，落的是印。萧无醉收得仔细，折好揣在怀里，轻易不拿出来。",
+    '<div class="tappable" data-act="xingmu">'+PROP_SVG.winecontract+'</div>','轻点拍一拍');},
+  lampscissors:function(){return card("随身道具","灯剪","时照剪灯芯的剪子，小而利。灯芯剪得齐，火苗才稳，光才不晃眼。",
+    '<div class="tappable" data-act="keys">'+PROP_SVG.lampscissors+'</div>','轻点晃一晃');},
+  shadowbox:function(){return card("随身道具","留影匣","时照的留影匣，匣面擦得干净，玻璃透亮。他话不多，匣子却总带在身边。",
+    '<div class="tappable" data-act="xingmu">'+PROP_SVG.shadowbox+'</div>','轻点拍一拍');},
+  firestarter:function(){return card("随身道具","火折子","时照点灯的火折子，吹一口气，火星就亮。夜里客栈的灯，一盏一盏都从这里起。",
+    '<div class="tappable" data-act="gourd">'+PROP_SVG.firestarter+'</div>','轻点晃一晃');},
+  escortflag:function(){return card("随身道具","镖旗","长风镖行的镖旗，旗面一个“长风”。旗一挂出来，路上的人就知道，这趟镖有人护着。",
+    '<div class="tappable" data-act="keys">'+PROP_SVG.escortflag+'</div>','轻点晃一晃');},
+  guDao:function(){return card("随身道具","长刀","顾长风的长刀，刀鞘磨得发旧。走镖的人刀不离身，轻易不出鞘，出鞘必有缘故。",
+    '<div class="tappable" data-act="keys">'+PROP_SVG.dao+'</div>','轻点晃一晃');},
+  escortslip:function(){return card("随身道具","镖单","这趟镖的镖单，托镖人、收货处、件数都写在上头，顾长风随身收着，交镖时凭单对验。",
+    '<div class="tappable" data-act="xingmu">'+PROP_SVG.escortslip+'</div>','轻点拍一拍');}
+};
+function fakeTokenCard(){
+  return card("验令","匣中令","长明当众开匣，匣里躺着这枚令，正面无字。满桌的目光，都落在它上头。",
+    '<div class="flip" data-act="flip" role="button" aria-label="匣中令，轻点翻面"><div class="flip-inner">'
+    +'<div class="face iron-face"></div>'
+    +'<div class="face back iron-face"><span class="big">十九</span></div>'
+    +'</div></div>','轻点翻面，看背面');
+}
+function voteCard(selfName){
+  var names=ORDER.filter(function(n){return n!==selfName;});
+  var btns=names.map(function(n){
+    return '<button type="button" class="vote-name" data-vote="'+n+'">'+n+'<span class="stamp">疑</span></button>';
+  }).join("");
+  return card("投票","投票纸","一人一张，写下八位之中你最怀疑的人。不能投自己，也不能弃票。写好叠起，放到桌心。",
+    '<div class="vote-paper"><h4>投 票 纸</h4><div class="v-sub">今晚这桌，总要有个交代</div>'
+    +'<div class="vote-grid">'+btns+'</div>'
+    +'<div class="vote-done" id="voteDone"><div class="vd-t">已叠好</div>'
+    +'<div class="vd-s">压在桌心，等长明翻开</div>'
+    +'<button type="button" data-act="revote">重写一张</button></div></div>',
+    '点一个名字，盖章落票');
+}
+function letterHTML(paras){
+  return '<div class="letter rise">'+paras.map(function(t){return '<p>'+t+'</p>';}).join("")
+    +'<p class="sign">外公<span class="seal">印</span></p></div>';
+}
+function letterCard(tag,title,intro,envText,paras,id){
+  return '<section class="card rise"><p class="tag">'+tag+'</p><h3>'+title+'</h3><p class="intro">'+intro+'</p>'
+    +'<div class="stage" id="'+id+'"><div class="tappable" data-act="letter" data-target="'+id+'">'+envelopeSVG(envText)+'</div></div>'
+    +'<p class="act" id="'+id+'Hint">轻点信封，展开信纸</p>'
+    +'<template id="'+id+'Tpl">'+letterHTML(paras)+'</template></section>';
+}
+function zishiCard(){
+  return letterCard("子时","子时信","街那头的更鼓敲过子时。长明抬手止住众人，拆开外公留下的信，就着灯念出声。",
+    "长明亲启",LETTER_ZISHI,"zishi");
+}
+function longLetterCard(){
+  return letterCard("开箱","箱内长信","箱里压着一只信封，封皮写着「长明亲启」，封口没粘死。长明展开信纸，就着灯念出声。",
+    "长明亲启",LETTER_LONG,"longletter");
+}
+function puzzleCard(){
+  return '<section class="card rise"><p class="tag">拼令</p><h3>八瓣玄铁</h3>'
+    +'<p class="intro">八个人，各自把请帖推到桌心。把八瓣拖到令上，断口对住断口，合拢成一块。</p>'
+    +'<div class="puzzle" id="puzzle"></div>'
+    +'<p class="act" id="puzzleHint">拖动铁片拼合，也可以先点一瓣，再点它该去的位置</p></section>';
+}
+/* ============ 拼令 ============ */
+function initPuzzle(root){
+  var W=Math.min(root.clientWidth||320,340); if(W<240)W=240;
+  var H=Math.round(W*1.24), pw=W/2, ph=H/4;
+  var order=[0,1,2,3,4,5,6,7];
+  // 打乱托盘顺序（固定种子感的乱序，避免开局即对位）
+  var trayOrder=[5,2,7,0,4,1,6,3];
+  var trayH=Math.round(ph*2.6);
+  var html='<div class="plaque-slot" id="plaqueSlot" style="width:'+W+'px;height:'+H+'px">'
+    +'<div class="ghost">江湖同行令</div>';
+  order.forEach(function(i){
+    var c=i%2,r=(i/2)|0;
+    html+='<div class="slot-cell" data-slot="'+i+'" style="left:'+(c*pw)+'px;top:'+(r*ph)+'px;width:'+pw+'px;height:'+ph+'px"></div>';
+  });
+  html+='</div><div class="tray" id="tray" style="width:'+W+'px;height:'+trayH+'px"></div>';
+  root.innerHTML=html;
+  var slotEl=root.querySelector("#plaqueSlot"), tray=root.querySelector("#tray");
+  var face='<div class="face-clone" style="width:'+W+'px;height:'+H+'px">'
+    +'<div class="vert" style="font-size:'+Math.round(W*0.155)+'px">江湖同行令</div>'
+    +'<div class="seal-dot">行</div></div>';
+  var placed=0, selected=null, done=false;
+  var pieces={};
+  trayOrder.forEach(function(idx,pos){
+    var c=idx%2,r=(idx/2)|0;
+    var el=document.createElement("div");
+    el.className="piece"; el.dataset.piece=idx;
+    el.style.width=pw+"px"; el.style.height=ph+"px";
+    var col=pos%4,row=(pos/4)|0;
+    var scale=0.44;
+    el.style.left=Math.round(col*(W/4)+ (W/4-pw*scale)/2 - pw*(1-scale)/2 + pw*0 )+"px";
+    el.style.top=Math.round(row*(trayH/2)+ (trayH/2-ph*scale)/2 - ph*(1-scale)/2)+"px";
+    el.style.transform="scale("+scale+") rotate("+((pos%3)-1)*4+"deg)";
+    el.innerHTML='<div class="clone" style="transform:translate('+(-c*pw)+'px,'+(-r*ph)+'px)">'+face+'</div>';
+    // 不规则断口
+    var j=[0,6,-5,4,-6,5,-4,6][idx];
+    el.style.clipPath="polygon("+(2+j*0.3)+"% 3%, 97% "+(2-j*0.3)+"%, 98% 96%, "+(3-j*0.3)+"% 98%)";
+    tray.appendChild(el);
+    pieces[idx]=el;
+    makeDraggable(el,idx);
+  });
+  function slotCenter(i){
+    var sr=slotEl.getBoundingClientRect(), c=i%2,r=(i/2)|0;
+    return {x:sr.left+c*pw+pw/2, y:sr.top+r*ph+ph/2};
+  }
+  function snap(el,idx){
+    el.classList.add("snapped"); el.classList.remove("selected");
+    el.style.clipPath="none"; el.style.transform="none";
+    slotEl.appendChild(el);
+    var c=idx%2,r=(idx/2)|0;
+    el.style.left=(c*pw)+"px"; el.style.top=(r*ph)+"px"; el.style.zIndex=2;
+    placed++;
+    if(selected===el)selected=null;
+    if(placed===8)finish();
+    else setHint("已合上 "+placed+" 瓣，还差 "+(8-placed)+" 瓣");
+  }
+  function setHint(t){var h=document.getElementById("puzzleHint"); if(h)h.textContent=t;}
+  function finish(){
+    done=true;
+    slotEl.classList.add("glowing");
+    setHint("八瓣合拢，严丝合缝。轻点令牌，翻面");
+    setTimeout(function(){
+      root.innerHTML='<div class="puzzle-done"><div class="flip" data-act="flip" role="button" aria-label="江湖同行令，轻点翻面" '
+        +'style="width:'+W+'px;aspect-ratio:auto;height:'+H+'px;margin:0 auto"><div class="flip-inner">'
+        +'<div class="face" style="border-radius:20px">'+face+'</div>'
+        +'<div class="face back" style="border-radius:20px"><div class="face-clone" style="width:'+W+'px;height:'+H+'px">'
+        +'<div class="vert" style="font-size:'+Math.round(W*0.13)+'px">十九岁，一起闯</div>'
+        +'<div class="seal-dot" style="width:46px">同行</div></div></div>'
+        +'</div></div></div>';
+      setHint("正面：江湖同行令。轻点翻面");
+    },900);
+  }
+  function makeDraggable(el,idx){
+    var sx,sy,ox,oy,moved,dragging=false;
+    el.addEventListener("pointerdown",function(e){
+      if(done||el.classList.contains("snapped"))return;
+      dragging=true;moved=false;sx=e.clientX;sy=e.clientY;
+      var r=el.getBoundingClientRect(); ox=r.left; oy=r.top;
+      el.setPointerCapture(e.pointerId);
+      el.style.zIndex=30;
+    });
+    el.addEventListener("pointermove",function(e){
+      if(!dragging)return;
+      var dx=e.clientX-sx, dy=e.clientY-sy;
+      if(Math.abs(dx)+Math.abs(dy)>6)moved=true;
+      if(!moved)return;
+      // 转为 fixed 跟随手指
+      if(el.style.position!=="fixed"){
+        el.style.position="fixed"; el.style.margin="0";
+        el.style.left=ox+"px"; el.style.top=oy+"px";
+        el.style.transform="scale(0.92)";
+        document.body.appendChild(el);
+      }
+      el.style.left=(ox+dx)+"px"; el.style.top=(oy+dy)+"px";
+    });
+    el.addEventListener("pointerup",function(e){
+      if(!dragging)return; dragging=false;
+      if(!moved){ // 点选
+        if(selected===el){el.classList.remove("selected");selected=null;highlightSlots(false);}
+        else{
+          if(selected)selected.classList.remove("selected");
+          selected=el; el.classList.add("selected"); highlightSlots(true);
+          setHint("已拿起一瓣，点它该去的位置");
+        }
+        return;
+      }
+      var r=el.getBoundingClientRect();
+      var cx=r.left+r.width/2, cy=r.top+r.height/2;
+      var sc=slotCenter(idx);
+      if(Math.hypot(cx-sc.x,cy-sc.y)<Math.max(pw,ph)*0.62){
+        el.style.position="absolute"; snap(el,idx);
+      }else{
+        // 放回托盘原位：重建位置
+        el.style.position="absolute";
+        tray.appendChild(el);
+        var pos=trayOrder.indexOf(idx), col=pos%4,row=(pos/4)|0, scale=0.44;
+        el.style.left=Math.round(col*(W/4)+(W/4-pw*scale)/2-pw*(1-scale)/2)+"px";
+        el.style.top=Math.round(row*(trayH/2)+(trayH/2-ph*scale)/2-ph*(1-scale)/2)+"px";
+        el.style.transform="scale("+scale+") rotate("+((pos%3)-1)*4+"deg)";
+        el.style.zIndex="";
+        el.classList.add("shake"); setTimeout(function(){el.classList.remove("shake");},450);
+      }
+    });
+  }
+  function highlightSlots(on){
+    root.querySelectorAll(".slot-cell").forEach(function(s){s.classList.toggle("hint",on);});
+  }
+  root.querySelectorAll(".slot-cell").forEach(function(cell){
+    cell.addEventListener("click",function(){
+      if(done||!selected)return;
+      var idx=+selected.dataset.piece;
+      if(+cell.dataset.slot===idx){highlightSlots(false);snap(selected,idx);}
+      else{cell.classList.add("shake");setTimeout(function(){cell.classList.remove("shake");},450);}
+    });
+  });
+}
+
+/* ============ 应用 ============ */
+var app=document.getElementById("app");
+var state={name:null,isDM:false,stage:0};
+
+function esc(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;");}
+
+function renderHome(){
+  state={name:null,isDM:false,stage:0};
+  app.innerHTML='<div class="home">'
+    +'<p class="inn">江 湖 客 栈</p><h1>换令日</h1>'
+    +'<p class="sub">凭 帖 入 席</p>'
+    +'<div class="tie" id="homeTie">'+tieSVG("")+'</div>'
+    +'<p class="hint">扫你本子里的二维码，直达你的席位</p>'
+    +'<form id="dmForm" class="hidden"><div class="code-row">'
+    +'<input id="dmInput" type="text" autocomplete="off" placeholder="掌柜的" aria-label="掌柜的">'
+    +'<button class="btn" type="submit">入席</button></div></form></div>';
+  /* 隐蔽入口：连点请帖五下，才露出掌柜的入口；这里只认谢长明，进不了别人的页 */
+  var taps=0, tie=document.getElementById("homeTie");
+  tie.addEventListener("click",function(){
+    taps++;
+    if(taps>=5){
+      var f=document.getElementById("dmForm");
+      f.classList.remove("hidden");
+      document.getElementById("dmInput").focus();
+    }
+  });
+  var form=document.getElementById("dmForm"), input=document.getElementById("dmInput");
+  form.addEventListener("submit",function(e){
+    e.preventDefault();
+    if(input.value.trim()==="谢长明"){enterPerson("谢长明",true);}
+    else{input.classList.remove("shake");void input.offsetWidth;input.classList.add("shake");input.select();}
+  });
+}
+
+function stageSections(from,to){
+  // 返回 (from, to] 阶段新解锁的卡片 HTML 列表
+  var out=[];
+  for(var s=from+1;s<=to;s++){
+    if(s===1)out.push(fakeTokenCard());
+    else if(s===2)out.push(voteCard(state.isDM?null:state.name));
+    else if(s===3)out.push(zishiCard());
+    else if(s===4){ if(state.name!=="顾长风")out.push(longLetterCard()); }
+    else if(s===5)out.push(puzzleCard());
+  }
+  return out;
+}
+function applyStageSideEffects(){
+  if(state.stage>=4){
+    var hint=document.getElementById("boxHint");
+    if(hint&&state.name==="顾长风")hint.textContent="子时已过——轻点镖箱，解绳开箱";
+    var jh=document.getElementById("jarHint");
+    if(jh&&state.name==="陆沉舟")jh.textContent="时候到了——轻点酒坛，开坛";
+  }
+}
+function unlockTo(stage,scroll){
+  if(stage<=state.stage)return;
+  var htmls=stageSections(state.stage,stage);
+  state.stage=stage;
+  var box=document.getElementById("stageProps");
+  var firstNew=null;
+  htmls.forEach(function(h){
+    var tmp=document.createElement("div"); tmp.innerHTML=h;
+    var node=tmp.firstChild; box.appendChild(node);
+    if(!firstNew)firstNew=node;
+  });
+  applyStageSideEffects();
+  var pz=document.getElementById("puzzle");
+  if(pz&&!pz.dataset.init){pz.dataset.init="1";initPuzzle(pz);}
+  if(scroll&&firstNew)setTimeout(function(){firstNew.scrollIntoView({behavior:"smooth",block:"start"});},80);
+  else if(scroll&&stage>=4){
+    var target=document.getElementById("boxBox")||document.getElementById("jarBox");
+    if(target)setTimeout(function(){target.scrollIntoView({behavior:"smooth",block:"center"});},80);
+  }
+}
+
+function downloadBlob(blob,filename){
+  var url=URL.createObjectURL(blob);
+  var a=document.createElement("a");
+  a.href=url; a.download=filename;
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(function(){URL.revokeObjectURL(url);},4000);
+}
+function downloadOffline(name){
+  var clone=document.documentElement.cloneNode(true);
+  var appEl=clone.querySelector("#app"); if(appEl)appEl.innerHTML="";
+  var title=clone.querySelector("title");
+  if(title)title.textContent="江湖客栈道具 · "+name;
+  var html="<!doctype html>\n"+clone.outerHTML;
+  html=html.replace('window.__OFFLINE_R__="";','window.__OFFLINE_R__="'+name+'";');
+  downloadBlob(new Blob([html],{type:"text/html;charset=utf-8"}),
+    "江湖客栈道具-"+name+"-离线版.html");
+}
+function inWeChatOrAndroid(){
+  return /MicroMessenger|Android/i.test(navigator.userAgent||"");
+}
+function showQrOverlay(innerHTML){
+  closeQrOverlay();
+  var ov=document.createElement("div");
+  ov.className="qr-overlay"; ov.id="qrOverlay";
+  ov.innerHTML='<div class="sheet">'+innerHTML
+    +'<button type="button" class="o-close" data-qrclose="1">关 闭</button></div>';
+  document.body.appendChild(ov);
+  ov.addEventListener("click",function(e){
+    if(e.target===ov||e.target.closest("[data-qrclose]"))closeQrOverlay();
+  });
+}
+function closeQrOverlay(){
+  var ov=document.getElementById("qrOverlay");
+  if(ov)ov.remove();
+}
+function showQrBig(name,role,src){
+  showQrOverlay('<h4>'+name+'</h4><div class="o-sub">'+role+' · 专属二维码</div>'
+    +'<img class="big-qr" src="'+src+'" alt="'+name+'的专属二维码">'
+    +'<div class="o-hint">长按上面的二维码图片<br>选「保存到相册」</div>');
+}
+function saveQrImage(name,role,src){
+  if(!src)return;
+  if(inWeChatOrAndroid()){
+    /* 微信/安卓里下载按钮常被拦，放大成图片长按保存最稳 */
+    showQrBig(name,role,src);
+    return;
+  }
+  var a=document.createElement("a");
+  a.href=src; a.download="江湖客栈道具-"+name+"-二维码.png";
+  document.body.appendChild(a); a.click(); a.remove();
+}
+function downloadQrSheet(){
+  if(inWeChatOrAndroid()){
+    var figs=[];
+    document.querySelectorAll("#qrGrid .qr-cell").forEach(function(cell){
+      var img=cell.querySelector(".qr-box img");
+      var name=cell.querySelector(".qr-name").textContent;
+      var role=cell.querySelector(".qr-sub").textContent;
+      if(img&&img.src)figs.push('<figure><img src="'+img.src+'" alt="'+name+'的二维码">'
+        +'<figcaption>'+name+'</figcaption><div class="o-role">'+role+'</div></figure>');
+    });
+    if(!figs.length)return;
+    showQrOverlay('<h4>八人二维码单</h4>'
+      +'<div class="o-sub">一人一码，贴到本人本子的角色介绍页</div>'
+      +'<div class="sheet-grid">'+figs.join("")+'</div>'
+      +'<div class="o-hint">长按任意一张二维码保存到相册<br>或截屏保存整单</div>');
+    return;
+  }
+  var cells=[];
+  document.querySelectorAll("#qrGrid .qr-cell").forEach(function(cell){
+    var img=cell.querySelector(".qr-box img");
+    var name=cell.querySelector(".qr-name").textContent;
+    var role=cell.querySelector(".qr-sub").textContent;
+    if(img&&img.src)cells.push({name:name,role:role,src:img.src});
+  });
+  if(!cells.length)return;
+  var cards=cells.map(function(c){
+    return '<div class="cell"><img src="'+c.src+'" alt="'+c.name+'的二维码">'
+      +'<div class="name">'+c.name+'</div><div class="role">'+c.role+'</div>'
+      +'<div class="tip">扫码进入你的道具页</div></div>';
+  }).join("");
+  var html='<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">'
+    +'<meta name="viewport" content="width=device-width,initial-scale=1">'
+    +'<title>江湖客栈 · 八人二维码单</title><style>'
+    +'body{margin:0;padding:28px;background:#f7f2e4;color:#38301f;'
+    +'font-family:"Noto Serif SC","Songti SC",serif}'
+    +'h1{text-align:center;font-size:24px;letter-spacing:.3em;text-indent:.3em;margin:0 0 6px}'
+    +'.sub{text-align:center;color:#8a7350;font-size:13px;letter-spacing:.2em;margin-bottom:22px}'
+    +'.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;max-width:720px;margin:0 auto}'
+    +'.cell{background:#fffdf6;border:1px solid #d8c69c;border-radius:14px;'
+    +'padding:22px 12px 16px;text-align:center;break-inside:avoid}'
+    +'.cell img{width:190px;height:190px}'
+    +'.name{font-size:22px;font-weight:900;letter-spacing:.35em;text-indent:.35em;margin-top:12px}'
+    +'.role{font-size:13px;color:#8a7350;letter-spacing:.2em;margin-top:4px}'
+    +'.tip{font-size:12.5px;color:#a08c66;letter-spacing:.15em;margin-top:8px}'
+    +'@media print{body{background:#fff;padding:12px}}'
+    +'</style></head><body><h1>江湖客栈 · 换令日</h1>'
+    +'<div class="sub">一 人 一 码 · 贴 到 本 人 本 子 的 角 色 介 绍 页</div>'
+    +'<div class="grid">'+cards+'</div></body></html>';
+  downloadBlob(new Blob([html],{type:"text/html;charset=utf-8"}),
+    "江湖客栈-八人二维码单.html");
+}
+
+function enterPerson(name,isDM){
+  state={name:name,isDM:isDM,stage:0};
+  var head, body="";
+  if(isDM){
+    head='<div class="p-head"><h2>谢长明</h2><div class="role">少 掌 柜 · 今 夜 做 东</div><div class="rule"></div></div>';
+    var ties=ORDER.map(function(n){
+      return '<figure>'+tieSVG(n)+'<figcaption>'+n+'</figcaption></figure>';
+    }).join("");
+    body+=card("总览","八张玄铁请帖","八瓣分给八人，一人一瓣，帖面不刻编号。",
+      '<div class="tie-grid" style="width:100%">'+ties+'</div>');
+    body+='<section class="card rise"><p class="tag">调度</p><h3>阶段口令</h3>'
+      +'<p class="intro">口令放在对应幕的最后再发，不提前——提前给了，道具就预告了剧情。到了时机把口令告诉他们，他们在自己页面输入解锁；之前的道具保留，之后的完全不显示。刷新页面后重新扫码、重新输口令。</p>'
+      +'<div class="dm-codes">'
+      +'<div><b>验令</b>匣中令<br><span style="color:var(--faint);font-size:12.5px">第二幕开场、长明开匣时发</span></div>'
+      +'<div><b>投票</b>投票纸<br><span style="color:var(--faint);font-size:12.5px">第二幕质问结束、投凶前发</span></div>'
+      +'<div><b>子时</b>子时信<br><span style="color:var(--faint);font-size:12.5px">票纸收拢后、子时拆信时发</span></div>'
+      +'<div><b>开箱</b>箱内长信<br><span style="color:var(--faint);font-size:12.5px">子时信念完、顾长风开箱时发</span></div>'
+      +'<div><b>拼令</b>八瓣拼令<br><span style="color:var(--faint);font-size:12.5px">第四幕还原完成、众人取请帖时发</span></div>'
+      +'<div><b>入席</b>各人扫码直达本人页<br><span style="color:var(--faint);font-size:12.5px">首页只展示请帖，输不了名字串门；你连点请帖五下进掌柜页</span></div>'
+      +'</div></section>';
+    body+='<section class="card rise"><p class="tag">分发</p><h3>八人专属二维码</h3>'
+      +'<p class="intro">已按公开链接生成好：一人一码，扫码直达本人道具页，不用输名字。保存图片：长按二维码图片，选「保存到相册」；微信里点「保存二维码」会放大，再长按保存。打印出来分别贴到各人本子的角色介绍页。链接若变了，把新链接粘贴进来重新生成。</p>'
+      +'<form id="qrForm" style="margin-top:14px"><div class="code-row">'
+      +'<input id="qrBase" type="url" autocomplete="off" placeholder="粘贴本页网址" aria-label="本页网址" style="text-align:left;letter-spacing:0;font-size:14px" value="'+PUBLIC_BASE+'">'
+      +'<button class="btn" type="submit">生成</button></div></form>'
+      +'<button type="button" class="btn dl-wide" id="qrSheetBtn" disabled>保存二维码单（八人）</button>'
+      +'<div class="qr-grid" id="qrGrid"></div></section>';
+    var dlBtns=ORDER.concat(["谢长明"]).map(function(n){
+      return '<button type="button" class="dl-btn" data-offline="'+n+'">'+n
+        +'<span>'+(n==="谢长明"?"掌柜页 · 离线版":"离线版")+'</span></button>';
+    }).join("");
+    body+='<section class="card rise"><p class="tag">留存</p><h3>离线版备份</h3>'
+      +'<p class="intro">二维码指向这个网站，网站正常时扫码就能进。为了稳妥到 1 月 2 日结束，再把每人的离线版下载下来存好：文件在手机里，点开就是本人道具页，不依赖网站。当天若网站打不开，把对应文件发给他即可，口令照常输。</p>'
+      +'<div class="dl-grid">'+dlBtns+'</div></section>';
+  }else{
+    var p=PEOPLE[name];
+    head='<div class="p-head"><h2>'+name+'</h2><div class="role">'+p.role.split("").join(" ")+'</div><div class="rule"></div></div>';
+    body+=tieCard(name);
+    p.props.forEach(function(k){body+=PERSONAL[k]();});
+  }
+  app.innerHTML='<div class="wrap">'
+    +'<div class="topbar"><span class="who">江湖客栈 · 换令日</span>'
+    +'<button type="button" class="exit" id="exitBtn">离席</button></div>'
+    +head+'<div id="ownProps">'+body+'</div><div id="stageProps"></div>'
+    +(isDM?'':'<div class="advance"><p>长 明 给 了 口 令 ？ 输 在 这 里</p>'
+      +'<form id="stageForm"><div class="code-row">'
+      +'<input id="stageInput" type="text" autocomplete="off" placeholder="口令" aria-label="口令">'
+      +'<button class="btn" type="submit">确认</button></div></form></div>')
+    +'</div>';
+  window.scrollTo(0,0);
+  document.getElementById("exitBtn").addEventListener("click",function(){
+    try{history.replaceState(null,"",location.pathname+location.search);}catch(e){}
+    renderHome();
+  });
+  if(isDM){
+    unlockTo(5,false);
+    var qrForm=document.getElementById("qrForm");
+    function generateQRs(scroll){
+      var base=document.getElementById("qrBase").value.trim();
+      var grid=document.getElementById("qrGrid");
+      if(!/^https?:\/\//.test(base)){
+        var inp=document.getElementById("qrBase");
+        inp.classList.remove("shake");void inp.offsetWidth;inp.classList.add("shake");return;
+      }
+      /* 去掉旧 hash 和旧 r 参数，再拼 #r=入席码：?r= 会被公开链接中转吞掉，hash 不会 */
+      base=base.split("#")[0].replace(/([?&])r=[^&]*&?/g,"$1").replace(/[?&]$/,"");
+      grid.innerHTML=ORDER.map(function(n){
+        var url=base+"#r="+SLUGS[n];
+        return '<div class="qr-cell"><div class="qr-box" data-qr="'+esc(url)+'" data-qrname="'+n+'"></div>'
+          +'<div class="qr-name">'+n+'</div>'
+          +'<div class="qr-sub">'+PEOPLE[n].role+'</div>'
+          +'<div class="qr-save-hint">长按二维码保存到相册 · 点按放大</div>'
+          +'<div class="qr-url">'+esc(url)+'</div>'
+          +'<button type="button" class="qr-dl" data-qrdl="'+n+'">保存二维码</button></div>';
+      }).join("");
+      grid.querySelectorAll("[data-qr]").forEach(function(box){
+        if(window.QRCode){
+          /* 高清生成，再立刻转成图片：微信里长按画布存不了，长按图片能存 */
+          new QRCode(box,{text:box.dataset.qr,width:600,height:600,correctLevel:QRCode.CorrectLevel.M});
+          var canvas=box.querySelector("canvas");
+          if(canvas){
+            var img=document.createElement("img");
+            img.src=canvas.toDataURL("image/png");
+            img.alt=box.dataset.qrname+"的专属二维码，长按保存";
+            img.width=150; img.height=150;
+            box.innerHTML=""; box.appendChild(img);
+          }
+        }else{
+          box.innerHTML='<span style="color:#93301f;font-size:13px;letter-spacing:.1em">二维码组件未加载<br>请把下方链接发给他</span>';
+        }
+      });
+      var sheetBtn=document.getElementById("qrSheetBtn");
+      if(sheetBtn)sheetBtn.disabled=false;
+      if(scroll)grid.scrollIntoView({behavior:"smooth",block:"start"});
+    }
+    qrForm.addEventListener("submit",function(e){
+      e.preventDefault(); generateQRs(true);
+    });
+    generateQRs(false);
+    document.getElementById("qrSheetBtn").addEventListener("click",downloadQrSheet);
+    document.querySelectorAll("[data-offline]").forEach(function(btn){
+      btn.addEventListener("click",function(){downloadOffline(btn.dataset.offline);});
+    });
+  }
+  else{
+    var form=document.getElementById("stageForm"), input=document.getElementById("stageInput");
+    form.addEventListener("submit",function(e){
+      e.preventDefault();
+      var v=input.value.trim();
+      if(STAGE_CODES[v]){unlockTo(STAGE_CODES[v],true);input.value="";}
+      else{input.classList.remove("shake");void input.offsetWidth;input.classList.add("shake");input.select();}
+    });
+  }
+}
+
+/* ============ 全局交互 ============ */
+var audioCtx=null;
+function knockSound(){
+  try{
+    if(!audioCtx)audioCtx=new (window.AudioContext||window.webkitAudioContext)();
+    if(audioCtx.state==="suspended")audioCtx.resume();
+    var t=audioCtx.currentTime, o=audioCtx.createOscillator(), g=audioCtx.createGain();
+    o.type="sine"; o.frequency.setValueAtTime(190,t); o.frequency.exponentialRampToValueAtTime(80,t+0.09);
+    g.gain.setValueAtTime(0.5,t); g.gain.exponentialRampToValueAtTime(0.001,t+0.13);
+    o.connect(g); g.connect(audioCtx.destination); o.start(t); o.stop(t+0.14);
+  }catch(e){}
+}
+function retrigger(el,cls){el.classList.remove(cls);void el.offsetWidth;el.classList.add(cls);}
+
+document.addEventListener("click",function(e){
+  var qrDl=e.target.closest("[data-qrdl]");
+  if(qrDl){
+    var cell=qrDl.closest(".qr-cell");
+    var img=cell?cell.querySelector(".qr-box img"):null;
+    var role=cell?cell.querySelector(".qr-sub").textContent:"";
+    if(img&&img.src)saveQrImage(qrDl.dataset.qrdl,role,img.src);
+    return;
+  }
+  var qrImg=e.target.closest(".qr-box img");
+  if(qrImg){
+    var cell2=qrImg.closest(".qr-cell");
+    var name2=cell2?cell2.querySelector(".qr-name").textContent:"";
+    var role2=cell2?cell2.querySelector(".qr-sub").textContent:"";
+    /* 点按放大，方便长按保存；直接长按小图也能存 */
+    showQrBig(name2,role2,qrImg.src);
+    return;
+  }
+  var voteBtn=e.target.closest("[data-vote]");
+  if(voteBtn){
+    var stamp=voteBtn.querySelector(".stamp");
+    stamp.classList.add("on"); knockSound();
+    setTimeout(function(){
+      var done=document.getElementById("voteDone"); if(done)done.classList.add("on");
+    },650);
+    return;
+  }
+  var el=e.target.closest("[data-act]");
+  if(!el)return;
+  var act=el.dataset.act;
+  if(act==="flip"){el.classList.toggle("flipped");}
+  else if(act==="fan"){
+    var open=el.classList.toggle("fan-open"); el.classList.toggle("fan-closed",!open);
+  }
+  else if(act==="xingmu"){retrigger(el,"knocking");knockSound();}
+  else if(act==="keys"){retrigger(el,"swinging");}
+  else if(act==="gourd"){retrigger(el,"wobbling");}
+  else if(act==="lamp"){
+    var lit=el.classList.toggle("lit");
+    el.parentElement.parentElement.querySelector(".act").textContent=lit?"灯亮了——客灯点上，入席":"灯熄了。轻点再点亮";
+  }
+  else if(act==="jar"){
+    if(state.stage>=4&&!el.classList.contains("jar-open")){
+      el.classList.add("jar-open"); knockSound();
+      document.getElementById("jarHint").textContent="青布揭开，酒香透出来——这一坛，敬长明";
+    }else if(!el.classList.contains("jar-open")){
+      retrigger(el,"wobbling");
+    }
+  }
+  else if(act==="box"){
+    if(state.stage>=4&&!el.classList.contains("box-open")){
+      el.classList.add("box-open"); knockSound();
+      document.getElementById("boxHint").textContent="麻绳解开，封条揭起——箱里是空令胎，和一封信";
+      var inside=document.getElementById("boxInside");
+      inside.innerHTML='<div class="tai rise"><div class="hole">空 处</div>'
+        +'<p>玄铁令胎，正面无字，正中凹下去一块。<br>凹底刻着：<b>此令已空。空处，已由九人填满。</b></p></div>'
+        +'<div class="stage" id="boxLetter" style="margin-top:16px"><div class="tappable" data-act="letter" data-target="boxLetter">'
+        +envelopeSVG("长明亲启")+'</div></div>'
+        +'<p class="act" id="boxLetterHint">令胎下面压着信封——轻点展开</p>'
+        +'<template id="boxLetterTpl">'+letterHTML(LETTER_LONG)+'</template>';
+    }else if(!el.classList.contains("box-open")){
+      retrigger(el,"shake");
+    }
+  }
+  else if(act==="letter"){
+    var id=el.dataset.target;
+    var tpl=document.getElementById(id+"Tpl");
+    var stage=document.getElementById(id);
+    if(tpl&&stage){stage.innerHTML=tpl.innerHTML;stage.style.display="block";}
+    var hint=document.getElementById(id+"Hint");
+    if(hint)hint.textContent="—— 信 完 ——";
+  }
+  else if(act==="revote"){
+    var done=document.getElementById("voteDone"); if(done)done.classList.remove("on");
+    document.querySelectorAll(".stamp.on").forEach(function(s){s.classList.remove("on");});
+  }
+});
+
+/* 带角色参数打开：直达本人页。
+   主走 hash（#r=入席码）：公开链接中转会吞掉 ?r= 参数，hash 留得住。
+   同时兼容旧的 ?r=、#/r/、#入席码 写法。 */
+function routeToken(){
+  var hash=location.hash||"", search=location.search||"";
+  var m=/[#?&\/]r[=\/]([A-Za-z0-9]+)/.exec(hash)
+     || /[?&]r=([A-Za-z0-9]+)/.exec(search)
+     || /^#\/?([A-Za-z0-9]{8,})$/.exec(hash);
+  if(!m)return "";
+  try{return decodeURIComponent(m[1]).toLowerCase();}
+  catch(e){return m[1].toLowerCase();}
+}
+function enterByToken(token){
+  if(!token)return false;
+  for(var name in SLUGS){
+    if(SLUGS[name]===token){
+      if(state.name===name)return true;
+      if(name==="谢长明")enterPerson(name,true);else enterPerson(name,false);
+      return true;
+    }
+  }
+  return false;
+}
+(function(){
+  if(window.__OFFLINE_R__&&SLUGS[window.__OFFLINE_R__]){
+    if(window.__OFFLINE_R__==="谢长明")enterPerson("谢长明",true);
+    else enterPerson(window.__OFFLINE_R__,false);
+    return;
+  }
+  /* 扫码时页面可能已开着、或外壳后把 hash 递进来，hash 一变就直达 */
+  window.addEventListener("hashchange",function(){
+    enterByToken(routeToken());
+  });
+  if(enterByToken(routeToken()))return;
+  renderHome();
+})();
+</script>
+</body>
+</html>
