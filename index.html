@@ -445,6 +445,81 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
 .piece:active{filter:drop-shadow(2px 5px 6px rgba(0,0,0,.6))}
 .slot-cell{border-color:rgba(212,175,106,.3)}
 
+/* ===== 显著升级（一眼可见：招牌/灯笼/请帖/舞台感，纯CSS视觉层） ===== */
+body{background:
+  radial-gradient(340px 340px at 88% -60px,rgba(240,230,200,.20),rgba(240,230,200,0) 62%),
+  radial-gradient(110% 52% at 50% -8%,rgba(232,140,70,.20),rgba(232,140,70,0) 60%),
+  radial-gradient(90% 50% at 50% 115%,rgba(192,69,47,.22),rgba(192,69,47,0) 60%),
+  linear-gradient(180deg,#171a21,#0d0f13 55%,#12100d)}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.5;
+  background:
+    repeating-linear-gradient(90deg,rgba(212,175,106,.055) 0 2px,transparent 2px 72px),
+    repeating-linear-gradient(0deg,rgba(212,175,106,.04) 0 2px,transparent 2px 72px),
+    radial-gradient(125% 95% at 50% 40%,transparent 52%,rgba(0,0,0,.5) 100%)}
+/* 首页：双灯笼 + 大招牌 */
+.home{padding-top:56px}
+.home::before{content:"";position:absolute;top:0;left:0;right:0;height:190px;pointer-events:none;
+  background:
+    radial-gradient(ellipse 34px 48px at 34px 74px,#f0b27a 0,#d2543a 52%,#7e2a1c 100%),
+    radial-gradient(ellipse 34px 48px at calc(100% - 34px) 74px,#f0b27a 0,#d2543a 52%,#7e2a1c 100%),
+    radial-gradient(ellipse 90px 90px at 34px 74px,rgba(232,140,70,.34),transparent 70%),
+    radial-gradient(ellipse 90px 90px at calc(100% - 34px) 74px,rgba(232,140,70,.34),transparent 70%),
+    linear-gradient(rgba(212,175,106,.8),rgba(212,175,106,.8)) 33px 0/2px 30px no-repeat,
+    linear-gradient(rgba(212,175,106,.8),rgba(212,175,106,.8)) calc(100% - 35px) 0/2px 30px no-repeat}
+.home .inn{font-size:19px;color:var(--gold-hi);margin-bottom:10px}
+.home h1{font-size:66px;letter-spacing:.18em;text-indent:.18em;color:#f8efdb;
+  text-shadow:0 3px 0 rgba(0,0,0,.7),0 0 34px rgba(232,160,106,.42),0 0 84px rgba(192,69,47,.28)}
+.home .sub{font-size:16px;color:#d8cdb2;margin-bottom:34px}
+.home .tie{width:min(84vw,330px);
+  filter:drop-shadow(0 28px 36px rgba(0,0,0,.68)) drop-shadow(0 0 34px rgba(212,175,106,.30))}
+.home form{width:min(92vw,360px);margin-top:38px}
+.code-row input{height:56px;font-size:19px;border-color:rgba(212,175,106,.55);border-radius:12px}
+.btn{height:56px;font-size:18px;border-radius:12px;padding:0 28px;
+  box-shadow:inset 0 1px 0 rgba(255,235,205,.28),inset 0 -10px 16px rgba(0,0,0,.28),0 14px 28px rgba(192,69,47,.48)}
+.home .hint{font-size:14.5px;color:#cbbfa2;margin-top:20px}
+/* 个人页：姓名大标题 + 卡片层次 */
+.p-head{padding:22px 0 10px}
+.p-head h2{font-size:50px;letter-spacing:.22em;text-indent:.22em;
+  text-shadow:0 3px 0 rgba(0,0,0,.65),0 0 30px rgba(232,160,106,.30)}
+.p-head .role{font-size:16px;margin-top:10px}
+.p-head .rule{width:130px;height:3px;margin-top:20px}
+.topbar .who{font-size:14px;color:var(--gold-hi)}
+.card{margin-top:24px;padding:26px 22px 20px;border-radius:20px;border:1px solid rgba(212,175,106,.42);
+  box-shadow:inset 0 1px 0 rgba(236,227,208,.12),inset 0 -18px 30px rgba(0,0,0,.36),0 22px 44px rgba(0,0,0,.56)}
+.card::before{inset:8px;border-color:rgba(212,175,106,.30);border-radius:12px}
+.card .tag{display:inline-block;font-size:13px;padding:4px 12px 4px 16px;border:1px solid rgba(212,175,106,.5);
+  border-radius:999px;background:rgba(192,69,47,.16);margin-bottom:10px}
+.card h3{font-size:27px;margin-bottom:10px;text-shadow:0 2px 0 rgba(0,0,0,.55)}
+.card .intro{font-size:16px}
+.card .stage{margin:20px 0 10px;padding:18px 8px;border-radius:16px;
+  background:radial-gradient(80% 90% at 50% 0%,rgba(232,160,106,.13),rgba(0,0,0,.22) 70%);
+  box-shadow:inset 0 0 0 1px rgba(212,175,106,.16),inset 0 14px 28px rgba(0,0,0,.4)}
+.tie-svg{width:min(76vw,300px)}
+.prop-svg{width:min(70vw,260px)}
+.flip{width:min(62vw,230px)}
+.envelope{width:min(88vw,360px)}
+.box-wrap{width:min(92vw,380px)}
+/* 拼令舞台感 */
+.puzzle-head{padding:6px 58px 0}
+.puzzle-head .lantern{width:44px;height:62px;top:-8px;
+  box-shadow:0 0 30px rgba(232,140,70,.62),inset 0 0 0 1px rgba(232,205,143,.7)}
+.plaque-slot{border:2px solid rgba(216,185,120,.75);
+  box-shadow:inset 0 2px 0 rgba(232,205,143,.5),inset 0 -12px 24px rgba(0,0,0,.58),0 24px 46px rgba(0,0,0,.62),0 0 52px rgba(232,160,106,.20)}
+.tray{border-color:rgba(216,185,120,.45)}
+/* 投票/信件/菜单放大 */
+.vote-paper,.menu-list{max-width:460px;padding:24px 22px 20px}
+.vote-paper h4,.menu-list h4{font-size:23px}
+.vote-name{height:60px;font-size:20px}
+.letter{padding:32px 28px 24px}
+.letter p{font-size:18px}
+.advance{border-color:rgba(212,175,106,.5);padding:22px}
+@media (max-width:420px){
+  .home h1{font-size:54px}
+  .p-head h2{font-size:42px}
+  .card h3{font-size:24px}
+  .puzzle-head{padding:6px 50px 0}
+}
+
 </style>
 </head>
 <body>
