@@ -334,6 +334,117 @@ button:focus-visible,input:focus-visible,.flip:focus-visible{outline:2px solid v
   .vote-name{font-size:17px;height:56px}
   .letter{padding:22px 18px 18px}
 }
+
+/* ===== 质感升级（专家审查后落地：UI设计师/品牌守护/视觉叙事/UI收尾关卡，纯CSS视觉层） ===== */
+:root{--gold-hi:#e8cd8f;--paper:#f2e9d3;--paper-d:#e3d3ae;--wood:#3a2817}
+::selection{background:rgba(192,69,47,.55);color:#fff7e8}
+body{
+  background:
+    radial-gradient(90% 46% at 50% -6%,rgba(232,160,106,.14),rgba(232,160,106,0) 62%),
+    radial-gradient(120% 60% at 50% -10%,#262c38 0%,rgba(38,44,56,0) 60%),
+    radial-gradient(90% 50% at 50% 115%,rgba(147,48,31,.18) 0%,rgba(147,48,31,0) 60%),
+    var(--bg);
+}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+  background:
+    repeating-linear-gradient(93deg,rgba(255,255,255,.014) 0 1px,transparent 1px 7px),
+    repeating-linear-gradient(2deg,rgba(0,0,0,.10) 0 1px,transparent 1px 9px),
+    radial-gradient(120% 90% at 50% 42%,transparent 55%,rgba(0,0,0,.34) 100%)}
+.wrap,.home{position:relative;z-index:1}
+/* 首页：烛光下的一块招牌 */
+.home .inn{display:flex;align-items:center;gap:14px}
+.home .inn::before,.home .inn::after{content:"";height:1px;width:38px;
+  background:linear-gradient(90deg,transparent,var(--gold));opacity:.75}
+.home .inn::after{background:linear-gradient(90deg,var(--gold),transparent)}
+.home h1{color:#f4ecd9;text-shadow:0 2px 0 rgba(0,0,0,.65),0 0 26px rgba(232,160,106,.16)}
+.home .tie{filter:drop-shadow(0 22px 30px rgba(0,0,0,.62)) drop-shadow(0 0 22px rgba(201,164,92,.14))}
+.code-row input{background:linear-gradient(180deg,rgba(10,12,16,.72),rgba(26,29,36,.92));
+  box-shadow:inset 0 3px 10px rgba(0,0,0,.65),inset 0 -1px 0 rgba(236,227,208,.08)}
+.btn{background:linear-gradient(180deg,#cf5138,#a83a26 58%,#8f2f1e);
+  border:1px solid rgba(232,205,143,.35);
+  box-shadow:inset 0 1px 0 rgba(255,235,205,.18),inset 0 -8px 14px rgba(0,0,0,.24),0 10px 20px rgba(147,48,31,.38)}
+/* 个人页层级 */
+.p-head h2{color:#f4ecd9;text-shadow:0 2px 0 rgba(0,0,0,.6)}
+.p-head .rule{position:relative;width:72px;background:linear-gradient(90deg,transparent,var(--red) 22%,var(--red) 78%,transparent)}
+.p-head .rule::after{content:"";position:absolute;left:50%;top:50%;width:7px;height:7px;
+  background:var(--gold);transform:translate(-50%,-50%) rotate(45deg);
+  box-shadow:0 0 0 3px var(--bg)}
+.exit{background:rgba(26,29,36,.55);box-shadow:inset 0 1px 0 rgba(236,227,208,.07)}
+/* 卡片：深色木牌 + 内框金线 */
+.card{position:relative;
+  background:linear-gradient(180deg,#232833,#191c23 62%,#15181f);
+  border-color:#3a3f4d;
+  box-shadow:inset 0 1px 0 rgba(236,227,208,.09),inset 0 -14px 26px rgba(0,0,0,.32),0 16px 34px rgba(0,0,0,.46)}
+.card::before{content:"";position:absolute;inset:7px;border:1px solid rgba(212,175,106,.18);
+  border-radius:9px;z-index:0;pointer-events:none}
+.card>*{position:relative;z-index:1}
+.card .tag{color:var(--gold-hi)}
+.card h3{color:#f4ecd9}
+.tie-svg{filter:drop-shadow(0 16px 22px rgba(0,0,0,.55)) drop-shadow(0 0 16px rgba(201,164,92,.12))}
+/* 玄铁翻面：锤纹 + 刻痕 */
+.iron-face{background:
+    radial-gradient(circle at 22% 18%,rgba(255,255,255,.10) 0 7px,transparent 17px),
+    radial-gradient(circle at 78% 66%,rgba(0,0,0,.40) 0 9px,transparent 21px),
+    radial-gradient(circle at 44% 86%,rgba(255,255,255,.06) 0 6px,transparent 15px),
+    repeating-linear-gradient(118deg,rgba(255,255,255,.032) 0 1px,transparent 1px 7px),
+    linear-gradient(150deg,#39424f,#1b1f27 55%,#272e3a 84%,#161a20)}
+.face .big,.face .vert{color:#f0e6cf;text-shadow:0 2px 0 rgba(0,0,0,.85),0 0 14px rgba(201,164,92,.20)}
+.prop-svg{filter:drop-shadow(0 14px 20px rgba(0,0,0,.5))}
+/* 宣纸三件：菜单 / 投票 / 信件 */
+.menu-list,.vote-paper,.letter{
+  background:
+    repeating-linear-gradient(0deg,rgba(122,92,46,.04) 0 1px,transparent 1px 7px),
+    repeating-linear-gradient(90deg,rgba(122,92,46,.03) 0 1px,transparent 1px 8px),
+    radial-gradient(120% 90% at 50% 0%,#f7efdb,#eee1c2 58%,#e4d2a9);
+  box-shadow:inset 0 0 0 1px rgba(122,92,46,.35),inset 0 0 34px rgba(150,116,64,.22),0 16px 32px rgba(0,0,0,.5)}
+.letter{position:relative}
+.letter::before{content:"";position:absolute;inset:7px;border:1px solid rgba(150,116,64,.32);
+  border-radius:4px;pointer-events:none}
+.letter p{position:relative}
+.letter .seal{box-shadow:inset 0 0 0 1px rgba(247,234,217,.35),0 3px 7px rgba(147,48,31,.4);
+  background:linear-gradient(150deg,#c94a33,#9c3320)}
+.vote-name{background:linear-gradient(180deg,rgba(255,252,244,.78),rgba(240,230,207,.5));
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.75),0 3px 8px rgba(90,64,32,.14)}
+.stamp{box-shadow:inset 0 0 0 1px rgba(192,69,47,.35)}
+.envelope{filter:drop-shadow(0 16px 24px rgba(0,0,0,.5))}
+/* 镖箱空胎：玄铁凹槽 */
+.tai{background:
+    repeating-linear-gradient(118deg,rgba(255,255,255,.028) 0 1px,transparent 1px 7px),
+    linear-gradient(150deg,#333b49,#1b1f27 62%,#232a35);
+  box-shadow:inset 0 1px 0 rgba(236,227,208,.08),inset 0 0 34px rgba(0,0,0,.6),0 14px 28px rgba(0,0,0,.45)}
+.tai .hole{background:radial-gradient(90% 90% at 50% 38%,#14171d,#080a0e 78%);
+  box-shadow:inset 0 10px 22px rgba(0,0,0,.95),inset 0 -4px 10px rgba(212,175,106,.10)}
+/* 拼令区：灯笼微光、木匣与托盘再沉一档 */
+@keyframes lanternGlow{0%,100%{opacity:.96}50%{opacity:1}}
+.lantern{animation:lanternGlow 7s ease-in-out infinite}
+.plaque-slot{box-shadow:inset 0 2px 0 rgba(232,205,143,.4),inset 0 -12px 24px rgba(0,0,0,.58),
+  inset 0 0 0 10px rgba(0,0,0,.2),0 20px 38px rgba(0,0,0,.55),0 0 34px rgba(232,160,106,.08)}
+.tray{background:
+    repeating-linear-gradient(91deg,rgba(0,0,0,.2) 0 2px,transparent 2px 11px),
+    repeating-linear-gradient(0deg,rgba(216,185,120,.035) 0 1px,transparent 1px 26px),
+    linear-gradient(180deg,#3d2a1b,#22160e)}
+.piece.selected{filter:drop-shadow(3px 7px 7px rgba(0,0,0,.65)) drop-shadow(0 0 12px rgba(212,175,106,.5))}
+/* 口令推进：木牌而非虚线框 */
+.advance{background:
+    repeating-linear-gradient(94deg,rgba(255,255,255,.014) 0 1px,transparent 1px 8px),
+    linear-gradient(180deg,rgba(35,40,51,.66),rgba(21,24,31,.78));
+  border:1px solid rgba(212,175,106,.28);
+  box-shadow:inset 0 1px 0 rgba(236,227,208,.07),0 12px 26px rgba(0,0,0,.38)}
+.dm-codes div{background:rgba(10,12,16,.4);box-shadow:inset 0 2px 8px rgba(0,0,0,.45)}
+.qr-cell{background:
+    repeating-linear-gradient(0deg,rgba(122,92,46,.035) 0 1px,transparent 1px 7px),
+    linear-gradient(180deg,#f7f2e4,#eee3c8);
+  box-shadow:inset 0 0 0 1px rgba(122,92,46,.3),0 12px 26px rgba(0,0,0,.42)}
+.dl-btn{background:linear-gradient(180deg,rgba(35,40,51,.8),rgba(16,18,22,.85));
+  box-shadow:inset 0 1px 0 rgba(236,227,208,.08)}
+
+/* 专家收尾：纸面小字压深保对比、拖拽减重绘、凹槽提示可辨 */
+.menu-list .m-sub,.vote-paper .v-sub,.vote-done .vd-s,.qr-cell .qr-sub{color:#6f5a3a}
+.qr-cell .qr-url{color:#7a6540}
+.menu-list li span{color:#7c3320}
+.piece:active{filter:drop-shadow(2px 5px 6px rgba(0,0,0,.6))}
+.slot-cell{border-color:rgba(212,175,106,.3)}
+
 </style>
 </head>
 <body>
