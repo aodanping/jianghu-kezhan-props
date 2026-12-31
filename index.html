@@ -306,6 +306,34 @@ button{min-height:40px;cursor:pointer}
 .tie-grid figcaption{font-size:12.5px;color:var(--dim);letter-spacing:.15em;margin-top:4px}
 @media (max-width:420px){.tie-grid{grid-template-columns:repeat(4,1fr);gap:6px}}
 .foot-note{text-align:center;color:var(--faint);font-size:12.5px;letter-spacing:.15em;margin-top:26px;line-height:1.9}
+
+/* ===== 开局前精修（impeccable/taste/ui-ux-pro-max 文本方法，只动视觉层） ===== */
+:root{--dim:#b8ae97;--faint:#9a917c;--gold:#d4af6a}
+body{-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+.wrap{padding-left:max(16px,env(safe-area-inset-left));padding-right:max(16px,env(safe-area-inset-right))}
+.card .intro{font-size:15px;line-height:1.8}
+.card .act{color:var(--dim);font-size:13.5px;line-height:1.7}
+.home .hint,.advance p,.foot-note{color:var(--faint)}
+.exit,.vote-done button,.qr-dl{min-height:44px;height:44px}
+button:focus-visible,input:focus-visible,.flip:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.code-row input:focus{box-shadow:0 0 0 3px rgba(212,175,106,.22)}
+.btn{transition:background .18s ease,transform .12s ease}
+.btn:active{transform:translateY(1px)}
+.vote-name{transition:background .15s ease,border-color .15s ease}
+.vote-name:focus-visible{outline:2px solid #93301f;outline-offset:2px}
+.tappable{-webkit-user-select:none;user-select:none}
+.letter p{font-size:17px}
+#puzzleHint{min-height:44px;display:flex;align-items:center;justify-content:center}
+.piece.selected{outline-width:3px}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
+@media (max-width:380px){
+  .home h1{font-size:38px}
+  .card{padding:18px 14px 14px}
+  .vote-name{font-size:17px;height:56px}
+  .letter{padding:22px 18px 18px}
+}
 </style>
 </head>
 <body>
