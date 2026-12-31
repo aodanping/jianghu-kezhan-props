@@ -575,6 +575,30 @@ html,body{overflow-x:clip}
   border:1px solid rgba(201,164,92,.55);background:rgba(60,44,30,.6)}
 .puzzle-lamps span.on{background:radial-gradient(circle at 50% 42%,#ffe9b0,#e8a13c 70%);
   box-shadow:0 0 12px 3px rgba(232,161,60,.55);border-color:#e8b34b}
+
+/* ===== 首页双灯笼（真实DOM，彻底修复右灯笼不显现） =====
+   旧版灯笼是 .home::before 多层背景渐变，右灯笼在窄屏被裁/未定位。
+   现改为左右各一个 .lantern 元素（与拼令区同款），百分比定位、完整入画；
+   ::before 只保留顶部暖光氛围，不再画灯笼。 */
+.home::before{background:radial-gradient(90% 100% at 50% 0%,rgba(232,140,70,.16),transparent 70%)}
+.home{overflow:visible}
+.home .home-lantern{position:absolute;top:26px;width:46px;height:64px;z-index:0;
+  box-shadow:0 0 34px 10px rgba(232,140,70,.55),0 0 70px 26px rgba(192,69,47,.30),
+    inset 0 0 0 1px rgba(232,205,143,.75)}
+.home .home-lantern.left{left:5%}
+.home .home-lantern.right{right:5%;left:auto}
+.home .home-lantern::before{top:-26px;height:26px}
+.home .home-lantern::after{bottom:-13px;height:13px}
+@media (max-width:600px){
+  .home .home-lantern{top:22px;width:38px;height:54px}
+  .home .home-lantern.left{left:4%}
+  .home .home-lantern.right{right:4%}
+}
+@media (max-width:360px){
+  .home .home-lantern{width:32px;height:46px}
+  .home .home-lantern.left{left:3%}
+  .home .home-lantern.right{right:3%}
+}
 </style>
 </head>
 <body>
@@ -1191,6 +1215,8 @@ function esc(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;");}
 function renderHome(){
   state={name:null,isDM:false,stage:0};
   app.innerHTML='<div class="home">'
+    +'<span class="lantern home-lantern left" aria-hidden="true"><i></i></span>'
+    +'<span class="lantern home-lantern right" aria-hidden="true"><i></i></span>'
     +'<p class="inn">江 湖 客 栈</p><h1>换令日</h1>'
     +'<p class="sub">凭 帖 入 席</p>'
     +'<div class="tie" id="homeTie">'+tieSVG("")+'</div>'
