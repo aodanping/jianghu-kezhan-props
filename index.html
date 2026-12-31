@@ -520,6 +520,45 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opac
   .puzzle-head{padding:6px 50px 0}
 }
 
+/* ===== 首页窄屏修正：双灯笼与招牌完整入画（纯CSS） =====
+   灯笼改用百分比定位并锁定在居中容器内，避免右灯笼随容器宽度溢出视口；
+   招牌字层级抬到灯笼光晕之上，字号/字距随视口缩放且不与灯笼重叠。 */
+html,body{overflow-x:clip}
+#app{width:100%}
+.home{width:100%;max-width:560px;margin:0 auto;isolation:isolate;
+  padding-left:max(16px,env(safe-area-inset-left,0px));
+  padding-right:max(16px,env(safe-area-inset-right,0px))}
+.home::before{left:50%;right:auto;width:min(100vw,560px);transform:translateX(-50%);z-index:0;
+  background:
+    radial-gradient(ellipse 34px 48px at 10% 74px,#f0b27a 0,#d2543a 52%,#7e2a1c 100%),
+    radial-gradient(ellipse 34px 48px at 90% 74px,#f0b27a 0,#d2543a 52%,#7e2a1c 100%),
+    radial-gradient(ellipse 90px 90px at 10% 74px,rgba(232,140,70,.34),transparent 70%),
+    radial-gradient(ellipse 90px 90px at 90% 74px,rgba(232,140,70,.34),transparent 70%),
+    linear-gradient(rgba(212,175,106,.8),rgba(212,175,106,.8)) calc(10% - 1px) 0/2px 30px no-repeat,
+    linear-gradient(rgba(212,175,106,.8),rgba(212,175,106,.8)) calc(90% - 1px) 0/2px 30px no-repeat}
+.home>*{position:relative;z-index:1}
+.home .inn{max-width:calc(100vw - 176px);white-space:nowrap;
+  font-size:clamp(15px,4.6vw,19px);letter-spacing:.38em;text-indent:.38em;gap:10px}
+.home .inn::before,.home .inn::after{width:clamp(18px,7vw,38px);flex:none}
+.home h1{max-width:calc(100vw - 150px);white-space:nowrap;
+  font-size:clamp(44px,14vw,66px)}
+.home .sub{max-width:calc(100vw - 150px);white-space:nowrap}
+@media (max-width:600px){
+  .home::before{height:176px;
+    background:
+      radial-gradient(ellipse 28px 40px at 11% 68px,#f0b27a 0,#d2543a 52%,#7e2a1c 100%),
+      radial-gradient(ellipse 28px 40px at 89% 68px,#f0b27a 0,#d2543a 52%,#7e2a1c 100%),
+      radial-gradient(ellipse 72px 72px at 11% 68px,rgba(232,140,70,.34),transparent 70%),
+      radial-gradient(ellipse 72px 72px at 89% 68px,rgba(232,140,70,.34),transparent 70%),
+      linear-gradient(rgba(212,175,106,.8),rgba(212,175,106,.8)) calc(11% - 1px) 0/2px 28px no-repeat,
+      linear-gradient(rgba(212,175,106,.8),rgba(212,175,106,.8)) calc(89% - 1px) 0/2px 28px no-repeat}
+}
+@media (max-width:420px){
+  .home .inn{max-width:calc(100vw - 132px);font-size:15px;letter-spacing:.3em;text-indent:.3em;gap:8px}
+  .home h1{max-width:calc(100vw - 128px)}
+  .home .sub{max-width:calc(100vw - 128px)}
+}
+
 </style>
 </head>
 <body>
